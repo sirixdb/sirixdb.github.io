@@ -2,23 +2,28 @@
 layout: documentation
 doctitle: Getting Started
 title: SirixDB - Getting Started
+description: Run SirixDB with one Docker command, store a JSON document, change it, read revision 1 back and diff the two revisions; then set up the REST API with authentication, the Java library or the CLI.
 ---
 
 [Edit this page on GitHub](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/getting-started.md)
 
-Get SirixDB running and query temporal data in minutes. Pick the path that fits your use case:
+Get SirixDB running and travel back in time in about a minute. You need Docker on Linux x86-64; nothing to sign up for.
+
+{% include quickstart.html heading_id="time-travel-in-60-seconds" %}
+
+Next: [query with JSONiq](/docs/jsoniq-tutorial.html), [embed it in a JVM application](#embedded-java-library), or [run it with authentication](#rest-api) for anything beyond your laptop. Pick the path that fits your use case:
 
 | Path | Time | Best for |
 |---|---|---|
-| [REST API](#rest-api) | ~5 min | Building web/mobile apps, language-agnostic integration |
+| [REST API with authentication (production)](#rest-api) | ~5 min | Building web/mobile apps, language-agnostic integration |
 | [Embedded Java Library](#embedded-java-library) | ~10 min | JVM applications, direct transaction access, full control |
 | [CLI Tools](#cli-tools) | ~10 min | Ad-hoc queries, scripting, interactive JSONiq |
 
-**Prerequisites:** [Docker](https://docs.docker.com/get-docker/) for the REST API path; for the embedded and CLI paths, see the [supported JVM and required launch flags](/docs/operations.html).
+**Prerequisites:** [Docker](https://docs.docker.com/get-docker/) for the 60-second start and the REST API path; for the embedded and CLI paths, see the [supported JVM and required launch flags](/docs/operations.html).
 
 ---
 
-## REST API
+## REST API with authentication (production) {#rest-api}
 
 Start a full SirixDB server with Keycloak authentication and interact via curl.
 

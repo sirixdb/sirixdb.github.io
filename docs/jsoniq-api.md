@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: JSONiq API
 title: SirixDB - JSONiq API
+description: Store, query and update JSON in SirixDB with JSONiq, including time-travel queries over past revisions and the Java setup of the query module.
 ---
 
 [Edit this page on GitHub](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/jsoniq-api.md)

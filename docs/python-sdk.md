@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: Python SDK API
 title: SirixDB - Python SDK API
+description: "Use SirixDB from Python with pysirix, synchronously or with asyncio: create databases and resources, update them, query revisions and use the JsonStore abstraction."
 ---
 
 [Edit document on Github](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/python-sdk.md)

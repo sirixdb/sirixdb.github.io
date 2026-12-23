@@ -1,5 +1,6 @@
 """Seed defects into a good site and verify that the validation gate kills them."""
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -97,6 +98,106 @@ class SiteMutationTests(unittest.TestCase):
         (self.root / 'with space.html').write_text('<h1 id="yes">Target</h1>')
         (self.root / 'index.html').write_text(self.html + '<a href="with%20space.html#yes">Encoded</a>')
         self.assertEqual([], checker.check_site(self.root)['errors'])
+
+
+QUICKSTART = ('<div class="qs"><ol>'
+              '<li><pre><span class="qs-cmd"><span class="qs-l">docker run --rm img\n</span></span></pre></li>'
+              '<li><pre><span class="qs-cmd"><span class="qs-l"><span class="k">curl</span> -X PUT a \\\n</span>'
+              '<span class="qs-l">  -d \'{}\'\n</span></span><span class="qs-out">{"a":1}\n</span></pre></li>'
+              '</ol></div>')
+HEAD = '<head><meta name="description" content="{}"></head>'
+JSON_LD = '<script type="application/ld+json">{"@type": "SoftwareApplication", "name": "SirixDB"}</script>'
+
+
+class FirstContactMutationTests(unittest.TestCase):
+    """Seed defects into a minimal first-contact site and verify each is reported."""
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name) / 'site'
+        (self.root / 'docs').mkdir(parents=True)
+        self.files = {
+            'index.html': HEAD.format('Home') + JSON_LD +
+                          '<section class="lp-hero"><h1>Every change kept.</h1><p>Open-source bitemporal database</p></section>'
+                          '<section class="band" id="start">' + QUICKSTART + '</section><section id="later"></section>',
+            'docs/getting-started.html': HEAD.format('Start in a minute') + QUICKSTART,
+            'docs/rest-api.html': HEAD.format('REST reference'),
+            'sitemap.xml': '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                           '<url><loc>https://sirix.io/</loc></url>'
+                           '<url><loc>https://sirix.io/docs/getting-started.html</loc></url>'
+                           '<url><loc>https://sirix.io/docs/rest-api.html</loc></url></urlset>',
+            'robots.txt': 'User-agent: *\nAllow: /\n\nSitemap: https://sirix.io/sitemap.xml\n',
+        }
+        self.write()
+        self.record = Path(self.directory.name) / 'verified.json'
+        steps = checker.quickstart_steps(self.files['index.html'])
+        self.record.write_text(json.dumps({'steps': [[{'kind': k, 'text': t} for k, t in step] for step in steps]}))
+        self.assertEqual([], checker.check_first_contact(self.root, self.record))
+
+    def write(self):
+        for name, text in self.files.items():
+            (self.root / name).write_text(text)
+
+    def assert_mutation_killed(self, name, old, new, error):
+        self.assertIn(old, self.files[name])
+        self.files[name] = self.files[name].replace(old, new)
+        self.write()
+        errors = checker.check_first_contact(self.root, self.record)
+        self.assertTrue(any(error in message for message in errors), errors)
+
+    def test_extracts_commands_without_output(self):
+        steps = checker.quickstart_steps(self.files['index.html'])
+        self.assertEqual([[('qs-cmd', 'docker run --rm img')],
+                          [('qs-cmd', "curl -X PUT a \\\n  -d '{}'"), ('qs-out', '{"a":1}')]], steps)
+
+    def test_first_screen_without_database(self):
+        self.assert_mutation_killed('index.html', 'bitemporal database', 'bitemporal analytics', 'never says "database"')
+
+    def test_database_below_first_screen_does_not_count(self):
+        self.files['index.html'] = self.files['index.html'].replace('</section><section id="later">',
+                                                                      '<p>database</p></section><section id="later">')
+        self.assert_mutation_killed('index.html', 'bitemporal database', 'bitemporal analytics', 'never says "database"')
+
+    def test_start_not_after_first_screen(self):
+        self.assert_mutation_killed('index.html', '<section class="band" id="start">',
+                                    '<section id="video"></section><section class="band" id="start">', '#start must be')
+
+    def test_pages_publish_different_commands(self):
+        self.assert_mutation_killed('docs/getting-started.html', 'docker run --rm img', 'docker run img', 'differs between')
+
+    def test_published_command_differs_from_tested(self):
+        for page in ('index.html', 'docs/getting-started.html'):
+            self.files[page] = self.files[page].replace('-X PUT a', '-X POST a')
+        self.assert_mutation_killed('index.html', '{"a":1}', '{"a":1}', 'differs from the tested one')
+
+    def test_shown_output_differs_from_tested(self):
+        for page in ('index.html', 'docs/getting-started.html'):
+            self.files[page] = self.files[page].replace('{"a":1}', '{"a":2}')
+        self.assert_mutation_killed('index.html', '{"a":2}', '{"a":2}', 'differs from the tested one')
+
+    def test_page_missing_from_sitemap(self):
+        self.assert_mutation_killed('sitemap.xml', '<url><loc>https://sirix.io/docs/rest-api.html</loc></url>', '',
+                                    'docs/rest-api.html is not listed')
+
+    def test_sitemap_lists_missing_page(self):
+        self.assert_mutation_killed('sitemap.xml', 'docs/rest-api.html</loc>', 'docs/rest.html</loc>', '(404)')
+
+    def test_robots_without_sitemap(self):
+        self.assert_mutation_killed('robots.txt', 'Sitemap: https://sirix.io/sitemap.xml', '', 'robots.txt')
+
+    def test_docs_page_reuses_description(self):
+        self.assert_mutation_killed('docs/rest-api.html', 'REST reference', 'Start in a minute', 'not its own')
+
+    def test_docs_page_without_description(self):
+        self.assert_mutation_killed('docs/rest-api.html', HEAD.format('REST reference'), '<head></head>',
+                                    'missing meta description')
+
+    def test_json_ld_does_not_parse(self):
+        self.assert_mutation_killed('index.html', '"name": "SirixDB"}', '"name": "SirixDB",}', 'does not parse')
+
+    def test_json_ld_missing(self):
+        self.assert_mutation_killed('index.html', JSON_LD, '', 'JSON-LD for SirixDB missing')
 
 
 if __name__ == '__main__':

@@ -217,6 +217,35 @@
     block.appendChild(btn);
   });
 
+  // Quick start (_includes/quickstart.html): copy a step's commands, never their output.
+  document.querySelectorAll('.qs__copy').forEach(function(btn) {
+    var pre = btn.closest('.qs__code').querySelector('pre');
+    var text = Array.prototype.map.call(pre.querySelectorAll('.qs-cmd'), function(cmd) {
+      return cmd.textContent.replace(/\n$/, '');
+    }).join('\n');
+    var label = btn.getAttribute('aria-label');
+    var reset = function() {
+      btn.textContent = 'Copy';
+      btn.setAttribute('aria-label', label);
+      btn.classList.remove('is-copied');
+    };
+    btn.hidden = false;
+    btn.addEventListener('click', function() {
+      if (!navigator.clipboard) {
+        btn.textContent = 'Select and copy';
+        return;
+      }
+      navigator.clipboard.writeText(text).then(function() {
+        btn.textContent = 'Copied';
+        btn.setAttribute('aria-label', 'Copied');
+        btn.classList.add('is-copied');
+        setTimeout(reset, 1500);
+      }).catch(function() {
+        btn.textContent = 'Select and copy';
+      });
+    });
+  });
+
   // Contact form (EmailJS + reCAPTCHA v2 checkbox + honeypot)
   var contactForm = document.getElementById('contact-form');
   if (contactForm) {

@@ -2,8 +2,9 @@
 title: Sirix
 email: johannes.lichtenberger@sirix.io
 description: >-
-    SirixDB is an evolutionary, bitemporal NoSQL document store for JSON and XML.
-    Keep the full history of your data with minimal storage overhead.
+    Open-source bitemporal database for JSON and XML. Every commit is an immutable
+    revision: query any past state, diff any two revisions field by field, and undo
+    changes, including AI agents' edits. Embeddable Java library or REST server.
 baseurl: "" # the subpath of your site, e.g. /blog/
 url: "https://sirix.io" # the base hostname & protocol for your site
 twitter_username: sirixdb

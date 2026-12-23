@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: Features
 title: SirixDB - Features
+description: "SirixDB features in a nutshell: native JSON and XML storage, immutable revisions, time-travel queries, node-level diffs, versioned indexes and the REST, JSONiq and Java APIs."
 ---
 
 [Edit document on GitHub](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/features.md)

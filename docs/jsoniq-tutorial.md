@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: Using the Java CLI via JSONiq queries
 title: SirixDB - Using the Java CLI via JSONiq queries
+description: "Tutorial for the SirixDB JSONiq shell: import JSON data, update it, run time-travel queries across revisions and create indexes."
 ---
 
 [Edit document on Github](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/jsoniq-tutorial.md)

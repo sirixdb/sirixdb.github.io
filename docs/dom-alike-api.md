@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: DOM-alike API
 title: SirixDB - DOM-alike API
+description: Work with SirixDB JSON and XML nodes through the DOM-alike API of the query module, built on its transactional cursors.
 ---
 
 [Edit this page on GitHub](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/dom-alike-api.md)

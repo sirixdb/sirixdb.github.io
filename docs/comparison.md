@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: SirixDB vs Alternatives
 title: SirixDB - Comparison with Other Temporal Databases
+description: How SirixDB compares with XTDB, event sourcing and Git-style versioned data stores in data model, query language and history management.
 ---
 
 [Edit document on Github](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/comparison.md)

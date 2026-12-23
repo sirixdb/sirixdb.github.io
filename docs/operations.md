@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: Operations & Production Deployment
 title: SirixDB - Operations
+description: "Deploy, tune and troubleshoot SirixDB: supported JVM and launch flags, heap and cache sizing, observability, backup and restore, and launching the REST API server."
 ---
 
 [Edit this page on GitHub](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/operations.md)
