@@ -172,6 +172,14 @@ class FirstContactMutationTests(unittest.TestCase):
     def test_robots_without_sitemap(self):
         self.assert_mutation_killed('robots.txt', 'Sitemap: https://sirix.io/sitemap.xml', '', 'robots.txt')
 
+    def test_robots_missing(self):
+        (self.root / 'robots.txt').unlink()
+        self.assertIn('robots.txt: missing', checker.check_first_contact(self.root))
+
+    def test_homepage_missing(self):
+        (self.root / 'index.html').unlink()
+        self.assertIn('index.html: missing', checker.check_first_contact(self.root))
+
     def test_docs_page_reuses_description(self):
         self.assert_mutation_killed('docs/rest-api.html', 'REST reference', 'Start in a minute', 'not its own')
 

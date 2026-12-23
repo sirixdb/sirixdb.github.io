@@ -183,17 +183,21 @@ def check_first_contact(root):
     """Checks for what a first-time visitor and a crawler need from the built site."""
     root = Path(root).resolve()
     errors = []
-    home = (root / 'index.html').read_text(encoding='utf-8')
-    sections = list(re.finditer(r'<section\b[^>]*>', home))
-    hero = next((i for i, m in enumerate(sections) if 'lp-hero' in m.group(0)), None)
-    if hero is None:
-        errors.append('index.html: first screen (section.lp-hero) not found')
+    homepage = root / 'index.html'
+    if not homepage.exists():
+        errors.append('index.html: missing')
     else:
-        end = sections[hero + 1].start() if hero + 1 < len(sections) else len(home)
-        if not re.search(r'\bdatabase\b', text_of(home[sections[hero].start():end]), re.I):
-            errors.append('index.html: the first screen never says "database"')
-        if hero + 1 >= len(sections) or 'id="start"' not in sections[hero + 1].group(0):
-            errors.append('index.html: #start must be the section right after the first screen')
+        home = homepage.read_text(encoding='utf-8')
+        sections = list(re.finditer(r'<section\b[^>]*>', home))
+        hero = next((i for i, m in enumerate(sections) if 'lp-hero' in m.group(0)), None)
+        if hero is None:
+            errors.append('index.html: first screen (section.lp-hero) not found')
+        else:
+            end = sections[hero + 1].start() if hero + 1 < len(sections) else len(home)
+            if not re.search(r'\bdatabase\b', text_of(home[sections[hero].start():end]), re.I):
+                errors.append('index.html: the first screen never says "database"')
+            if hero + 1 >= len(sections) or 'id="start"' not in sections[hero + 1].group(0):
+                errors.append('index.html: #start must be the section right after the first screen')
 
     published = {}
     for page in QUICKSTART_PAGES:
@@ -225,12 +229,14 @@ def check_first_contact(root):
                     listed.add(target.relative_to(root).as_posix())
             for path in sorted(root.rglob('*.html')):
                 key = path.relative_to(root).as_posix()
-                if key not in listed and key not in SITEMAP_EXEMPT and key != '404.html':
+                if key not in listed and key not in SITEMAP_EXEMPT:
                     errors.append(f'sitemap.xml: page {key} is not listed')
         except ET.ParseError as error:
             errors.append(f'sitemap.xml: malformed XML: {error}')
     robots = root / 'robots.txt'
-    if robots.exists() and 'Sitemap: https://sirix.io/sitemap.xml' not in robots.read_text(encoding='utf-8'):
+    if not robots.exists():
+        errors.append('robots.txt: missing')
+    elif 'Sitemap: https://sirix.io/sitemap.xml' not in robots.read_text(encoding='utf-8'):
         errors.append('robots.txt: missing "Sitemap: https://sirix.io/sitemap.xml"')
 
     descriptions = {path.relative_to(root).as_posix(): meta_description(path.read_text(encoding='utf-8'))
