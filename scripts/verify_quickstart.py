@@ -77,6 +77,7 @@ def main():
     parser.add_argument('--timeout', type=int, default=600, help='seconds to wait for pull and start')
     args = parser.parse_args()
     steps = published(INCLUDE)
+    outputs = sum(1 for step in steps for kind, _ in step if kind == 'qs-out')
     server_command = steps[0][0][1]
     image = derived(server_command, r'(sirixdb/sirix\S*)', 'image')
     name = derived(server_command, r'--name\s+(\S+)', 'container name (--name)')
@@ -88,6 +89,7 @@ def main():
     workdir = Path(tempfile.mkdtemp(prefix='sirix-quickstart-'))
     log = (workdir.parent / (workdir.name + '-terminal-1.log')).open('w')
     failures = []
+    compared = 0
     print(f'empty directory: {workdir} (contents: {list(workdir.iterdir())})')
     print(f'$ {server_command}\n  (terminal 1, in the background; container {name}, port {port}; log {log.name})')
     started = time.monotonic()
@@ -105,8 +107,12 @@ def main():
                 print(f'$ {text}\n{actual}\n  (exit {result.returncode}, {seconds} s)')
                 if result.returncode != 0:
                     failures.append(f'{text!r} exited {result.returncode}: {result.stderr.strip()}')
-                elif shown is not None and actual != shown:
-                    failures.append(f'{text!r} printed {actual!r}, the page shows {shown!r}')
+                elif shown is None:
+                    failures.append(f'{text!r} publishes no output to compare it with')
+                else:
+                    compared += 1
+                    if actual != shown:
+                        failures.append(f'{text!r} printed {actual!r}, the page shows {shown!r}')
     finally:
         stop = subprocess.run(['docker', 'stop', name], capture_output=True, text=True)
         if stop.returncode != 0:
@@ -128,6 +134,8 @@ def main():
         shutil.rmtree(workdir)
         print(f'cleanup: docker stop {name} exited {stop.returncode}, image {removal}, '
               f'image size {size} bytes, files left in the directory: {leftovers}')
+    if not compared or compared < outputs:
+        failures.append(f'only {compared} of the {outputs} published outputs were compared')
     for failure in failures:
         print('FAIL', failure, file=sys.stderr)
     return 1 if failures else 0
