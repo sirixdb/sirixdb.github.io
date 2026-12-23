@@ -329,6 +329,7 @@
 .lp .cmp .refs a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--border-strong); margin-right: 6px; }
 .lp .tbl-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
 .lp .tbl-note a { text-decoration: underline; text-underline-offset: 2px; }
+.lp .qs__sub a, .lp .alt p a { text-decoration: underline; text-underline-offset: 2px; }
 .lp .facts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
 .lp .fact { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
 .lp .fact b { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }

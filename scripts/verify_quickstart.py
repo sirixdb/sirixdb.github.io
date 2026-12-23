@@ -31,8 +31,10 @@ INCLUDE = Path(__file__).resolve().parents[1] / '_includes' / 'quickstart.html'
 
 
 def published(include):
-    steps = checker.quickstart_steps(include.read_text(encoding='utf-8'))
-    if not steps or len(steps[0]) != 1 or steps[0][0][0] != 'qs-cmd':
+    steps, problem = checker.quickstart_steps(include.read_text(encoding='utf-8'))
+    if problem:
+        sys.exit(f'{include}: {problem}')
+    if len(steps[0]) != 1 or steps[0][0][0] != 'qs-cmd':
         sys.exit(f'{include}: step 1 must be exactly one command (the server)')
     return steps
 

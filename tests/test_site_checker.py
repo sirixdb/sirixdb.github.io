@@ -143,7 +143,15 @@ class FirstContactMutationTests(unittest.TestCase):
         self.assertTrue(any(error in message for message in errors), errors)
 
     def test_extracts_commands_without_output(self):
-        steps = checker.quickstart_steps(self.files['index.html'])
+        steps, problem = checker.quickstart_steps(self.files['index.html'])
+        self.assertIsNone(problem)
+        self.assertEqual([[('qs-cmd', 'docker run --rm img')],
+                          [('qs-cmd', "curl -X PUT a \\\n  -d '{}'"), ('qs-out', '{"a":1}')]], steps)
+
+    def test_a_nested_list_in_a_step_does_not_truncate_the_quick_start(self):
+        nested = QUICKSTART.replace('<li><pre>', '<li><ol><li>read this first</li></ol><pre>', 1)
+        steps, problem = checker.quickstart_steps(nested)
+        self.assertIsNone(problem)
         self.assertEqual([[('qs-cmd', 'docker run --rm img')],
                           [('qs-cmd', "curl -X PUT a \\\n  -d '{}'"), ('qs-out', '{"a":1}')]], steps)
 
@@ -159,8 +167,13 @@ class FirstContactMutationTests(unittest.TestCase):
         self.assert_mutation_killed('index.html', '<section class="band" id="start">',
                                     '<section id="video"></section><section class="band" id="start">', '#start must be')
 
-    def test_quickstart_without_list_end(self):
-        self.assert_mutation_killed('index.html', '</ol>', '', 'quick start (div.qs) not found')
+    def test_quickstart_block_missing(self):
+        self.assert_mutation_killed('index.html', '<div class="qs">', '<div>',
+                                    'quick start (div.qs) not found')
+
+    def test_quickstart_block_unterminated(self):
+        self.assert_mutation_killed('index.html', '</ol></div>', '</ol>',
+                                    'quick start (div.qs) publishes no complete step list')
 
     def test_pages_publish_different_commands(self):
         self.assert_mutation_killed('docs/getting-started.html', 'docker run --rm img', 'docker run img', 'differs between')

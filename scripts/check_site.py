@@ -110,16 +110,25 @@ QUICKSTART_PAGES = ('index.html', 'docs/getting-started.html')
 
 
 class Quickstart(HTMLParser):
-    """Collect the published commands (.qs-cmd) and outputs (.qs-out) of each step."""
+    """Collect the commands (.qs-cmd) and outputs (.qs-out) each step of div.qs publishes."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.steps = []
         self.spans = []
         self.item = None
+        self.depth = 0
+        self.seen = False
 
     def handle_starttag(self, tag, attrs):
         classes = (dict(attrs).get('class') or '').split()
+        if tag == 'div':
+            if self.depth or 'qs' in classes:
+                self.depth += 1
+                self.seen = True
+            return
+        if not self.depth:
+            return
         if tag == 'pre':
             self.steps.append([])
         elif tag == 'span':
@@ -132,7 +141,9 @@ class Quickstart(HTMLParser):
                 self.spans.append(None)
 
     def handle_endtag(self, tag):
-        if tag == 'span' and self.spans and self.spans.pop() is not None:
+        if tag == 'div':
+            self.depth = max(self.depth - 1, 0)
+        elif self.depth and tag == 'span' and self.spans and self.spans.pop() is not None:
             self.item[1] = self.item[1].removesuffix('\n')
             self.item = None
 
@@ -142,14 +153,16 @@ class Quickstart(HTMLParser):
 
 
 def quickstart_steps(html):
-    """Return the quick start as [[(kind, text), ...] per step] from a built page."""
-    start = html.find('<div class="qs"')
-    end = html.find('</ol>', start) if start >= 0 else -1
-    if end < 0:
-        return []
+    """Return (steps, problem): [[(kind, text), ...] per step] of div.qs, or why there are none."""
     parser = Quickstart()
-    parser.feed(html[start:end])
-    return [[tuple(item) for item in step] for step in parser.steps if step]
+    parser.feed(html)
+    parser.close()
+    steps = [[tuple(item) for item in step] for step in parser.steps if step]
+    if not parser.seen:
+        return [], 'quick start (div.qs) not found'
+    if parser.depth or not steps:
+        return [], 'quick start (div.qs) publishes no complete step list'
+    return steps, None
 
 
 class Text(HTMLParser):
@@ -203,9 +216,9 @@ def check_first_contact(root):
     published = {}
     for page in QUICKSTART_PAGES:
         path = root / page
-        steps = quickstart_steps(path.read_text(encoding='utf-8')) if path.exists() else []
-        if not steps:
-            errors.append(f'{page}: quick start (div.qs) not found')
+        steps, problem = quickstart_steps(path.read_text(encoding='utf-8')) if path.exists() else ([], 'missing')
+        if problem:
+            errors.append(f'{page}: {problem}')
         published[page] = steps
     if len({json.dumps(steps) for steps in published.values()}) > 1:
         errors.append('quick start differs between ' + ' and '.join(QUICKSTART_PAGES))
