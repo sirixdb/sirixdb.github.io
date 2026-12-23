@@ -373,7 +373,6 @@
 .lp .trust.trust--hero { justify-content: flex-start; margin-top: 18px; }
 .lp section.band.band--first { padding-top: 64px; }
 .lp .qs__head { margin-bottom: 40px; }
-.lp .qs__head .kicker { margin-bottom: 14px; }
 .lp .qs__sub { font-size: 1.1rem; margin-top: 14px; max-width: 46em; }
 .lp .lp-cta { text-align: center; padding: 100px 0; }
 .lp .lp-cta h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }

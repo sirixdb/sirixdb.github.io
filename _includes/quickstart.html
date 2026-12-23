@@ -1,6 +1,6 @@
 {%- comment -%}
   "Time travel in 60 seconds": the one quick start, shared by the homepage (#start)
-  and docs/getting-started.md. Parameters: heading_id (required), heading_class, kicker.
+  and docs/getting-started.md. Parameters: heading_id (required), kicker.
 
   Every .qs-cmd is a published command and every .qs-out is the output it printed.
   scripts/verify_quickstart.py runs the commands literally against the pinned image and
@@ -14,8 +14,8 @@
     {%- if include.kicker %}
     <div class="kicker">{{ include.kicker }}</div>
     {%- endif %}
-    <h2{% if include.heading_class %} class="{{ include.heading_class }}"{% endif %} id="{{ include.heading_id }}">Time travel in 60 seconds.</h2>
-    <p class="qs__sub">Four commands. Store a document, change it, read the old version back and get the exact field that changed. A disposable local server for evaluation; production setup with OAuth2 is in the <a href="/docs/operations.html">operations guide</a>.</p>
+    <h2 class="h2" id="{{ include.heading_id }}">Time travel in 60 seconds.</h2>
+    <p class="qs__sub">One command to start the server, four to time travel. Store a document, change it, read the old version back and get the exact field that changed. A disposable local server for evaluation; production setup with OAuth2 is in the <a href="/docs/operations.html">operations guide</a>.</p>
     <p class="qs__platform"><b>Works today on Linux x86-64 with Docker.</b> The image is published for x86-64 (amd64) only; other platforms are not tested yet.</p>
   </div>
   <ol class="qs__steps">

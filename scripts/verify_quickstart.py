@@ -1,25 +1,19 @@
 #!/usr/bin/env python3
 """Run the published "Time travel in 60 seconds" commands literally and compare outputs.
 
-Reads the quick start from a built site (index.html; docs/getting-started.html must
-publish the same block), runs step 1 in the background as "terminal 1" and every other
-command with bash in an empty directory as "terminal 2", and compares what each command
-prints with the output the page shows. Needs Docker, curl and network access to pull the
-pinned image (about 400 MB unpacked). The container is stopped afterwards, and the image
-is removed again unless it was already present.
+Reads the quick start from _includes/quickstart.html, so what is tested is what is
+published, runs step 1 in the background as "terminal 1" and every other command with
+bash in an empty directory as "terminal 2", and compares what each command prints with
+the output the page shows. The image, container name and port all come from the
+published step 1. Needs Docker, curl and network access to pull the pinned image (about
+400 MB unpacked). The container is stopped afterwards, and the image is removed again
+unless it was already present.
 
-    bundle exec jekyll build
-    python3 scripts/verify_quickstart.py _site --record scripts/quickstart_verified.json
-
---record writes the commands with the outputs they actually printed; scripts/check_site.py
-fails when the published quick start no longer equals that record.
+    python3 scripts/verify_quickstart.py
 """
 import argparse
-from datetime import datetime, timezone
 import importlib.util
-import json
 from pathlib import Path
-import platform
 import re
 import shutil
 import subprocess
@@ -33,31 +27,42 @@ SPEC = importlib.util.spec_from_file_location('check_site', Path(__file__).resol
 checker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(checker)
 
-
-def published(site):
-    pages = {page: checker.quickstart_steps((site / page).read_text(encoding='utf-8'))
-             for page in checker.QUICKSTART_PAGES}
-    first = pages[checker.QUICKSTART_PAGES[0]]
-    for page, steps in pages.items():
-        if steps != first:
-            sys.exit(f'{page} publishes a different quick start than {checker.QUICKSTART_PAGES[0]}')
-    if not first or len(first[0]) != 1 or first[0][0][0] != 'qs-cmd':
-        sys.exit('step 1 must be exactly one command (the server)')
-    return first
+INCLUDE = Path(__file__).resolve().parents[1] / '_includes' / 'quickstart.html'
 
 
-def wait_for_server(server, timeout):
+def published(include):
+    steps = checker.quickstart_steps(include.read_text(encoding='utf-8'))
+    if not steps or len(steps[0]) != 1 or steps[0][0][0] != 'qs-cmd':
+        sys.exit(f'{include}: step 1 must be exactly one command (the server)')
+    return steps
+
+
+def derived(command, pattern, what):
+    """Take a value the script needs to act on out of the published command itself."""
+    match = re.search(pattern, command)
+    if not match:
+        sys.exit(f'step 1 publishes no {what}: {command!r}')
+    return match.group(1)
+
+
+def answering(port):
+    try:
+        with urlopen(f'http://127.0.0.1:{port}/', timeout=2):
+            return True
+    except HTTPError:
+        return True  # any HTTP answer means a server is listening
+    except (URLError, OSError):
+        return False
+
+
+def wait_for_server(server, port, timeout):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if server.poll() is not None:
             sys.exit(f'step 1 exited with status {server.returncode} before the server answered')
-        try:
-            with urlopen('http://localhost:9443/', timeout=2):
-                return
-        except HTTPError:
-            return  # any HTTP answer means the server is listening
-        except (URLError, OSError):
-            time.sleep(0.5)
+        if answering(port):
+            return
+        time.sleep(0.5)
     sys.exit(f'server did not answer within {timeout} s')
 
 
@@ -69,28 +74,28 @@ def run(command, cwd):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('site', type=Path, help='built site directory')
-    parser.add_argument('--record', type=Path, help='write the commands and their real outputs as JSON')
     parser.add_argument('--timeout', type=int, default=600, help='seconds to wait for pull and start')
     args = parser.parse_args()
-    steps = published(args.site)
+    steps = published(INCLUDE)
     server_command = steps[0][0][1]
-    image = re.search(r'sirixdb/sirix\S*', server_command).group(0)
+    image = derived(server_command, r'(sirixdb/sirix\S*)', 'image')
+    name = derived(server_command, r'--name\s+(\S+)', 'container name (--name)')
+    port = derived(server_command, r'-p\s+(?:[\d.]+:)?(\d+):\d+', 'published port (-p)')
+    if answering(port):
+        sys.exit(f'something already answers on http://127.0.0.1:{port}/; stop it first, '
+                 f'so that what is verified is the container step 1 starts')
     had_image = subprocess.run(['docker', 'image', 'inspect', image], capture_output=True).returncode == 0
     workdir = Path(tempfile.mkdtemp(prefix='sirix-quickstart-'))
     log = (workdir.parent / (workdir.name + '-terminal-1.log')).open('w')
-    record = [[{'kind': 'qs-cmd', 'text': server_command}]]
     failures = []
     print(f'empty directory: {workdir} (contents: {list(workdir.iterdir())})')
-    print(f'$ {server_command}\n  (terminal 1, in the background; log {log.name})')
+    print(f'$ {server_command}\n  (terminal 1, in the background; container {name}, port {port}; log {log.name})')
     started = time.monotonic()
     server = subprocess.Popen(['bash', '-c', server_command], cwd=workdir, stdout=log, stderr=subprocess.STDOUT)
     try:
-        wait_for_server(server, args.timeout)
-        record[0][0]['seconds_until_answering'] = round(time.monotonic() - started, 2)
-        print(f'  server answered after {record[0][0]["seconds_until_answering"]} s')
+        wait_for_server(server, port, args.timeout)
+        print(f'  server answered after {round(time.monotonic() - started, 2)} s')
         for step in steps[1:]:
-            recorded = []
             for index, (kind, text) in enumerate(step):
                 if kind != 'qs-cmd':
                     continue
@@ -98,39 +103,31 @@ def main():
                 shown = step[index + 1][1] if index + 1 < len(step) and step[index + 1][0] == 'qs-out' else None
                 actual = result.stdout.removesuffix('\n')
                 print(f'$ {text}\n{actual}\n  (exit {result.returncode}, {seconds} s)')
-                recorded.append({'kind': 'qs-cmd', 'text': text, 'exit': result.returncode, 'seconds': seconds})
-                if shown is not None:
-                    recorded.append({'kind': 'qs-out', 'text': actual})
                 if result.returncode != 0:
                     failures.append(f'{text!r} exited {result.returncode}: {result.stderr.strip()}')
                 elif shown is not None and actual != shown:
                     failures.append(f'{text!r} printed {actual!r}, the page shows {shown!r}')
-            record.append(recorded)
     finally:
-        subprocess.run(['docker', 'stop', 'sirix-first-run'], capture_output=True)
+        stop = subprocess.run(['docker', 'stop', name], capture_output=True, text=True)
+        if stop.returncode != 0:
+            failures.append(f'docker stop {name} exited {stop.returncode}: {stop.stderr.strip()}')
         try:
             server.wait(timeout=60)
         except subprocess.TimeoutExpired:
             server.kill()
+            failures.append(f'step 1 was still running 60 s after docker stop {name}; '
+                            f'killed the client, the container may still hold port {port}')
         log.close()
         size = subprocess.run(['docker', 'image', 'inspect', '--format', '{{.Size}}', image],
                               capture_output=True, text=True).stdout.strip()
+        removal = 'kept (was present)'
         if not had_image:
-            subprocess.run(['docker', 'image', 'rm', image], capture_output=True)
+            remove = subprocess.run(['docker', 'image', 'rm', image], capture_output=True, text=True)
+            removal = 'removed' if remove.returncode == 0 else f'NOT removed: {remove.stderr.strip()}'
         leftovers = list(workdir.iterdir())
         shutil.rmtree(workdir)
-        print(f'cleanup: container stopped, image {"kept (was present)" if had_image else "removed"}, '
+        print(f'cleanup: docker stop {name} exited {stop.returncode}, image {removal}, '
               f'image size {size} bytes, files left in the directory: {leftovers}')
-    if args.record and not failures:
-        docker = subprocess.run(['docker', 'version', '--format', '{{.Server.Version}}'],
-                                capture_output=True, text=True).stdout.strip()
-        args.record.write_text(json.dumps({
-            'verified_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-            'platform': f'{platform.system()} {platform.machine()}, Docker {docker}',
-            'image': image,
-            'steps': record,
-        }, indent=2) + '\n', encoding='utf-8')
-        print(f'recorded {args.record}')
     for failure in failures:
         print('FAIL', failure, file=sys.stderr)
     return 1 if failures else 0

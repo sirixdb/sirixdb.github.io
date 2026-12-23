@@ -56,13 +56,12 @@ first screen says "database", the quick start (`#start`) is the next section, th
 homepage and Docs › Getting Started publish the same quick start
 (`_includes/quickstart.html`), `sitemap.xml` lists every page and nothing missing,
 `robots.txt` names the sitemap, every docs page has its own description, and the
-JSON-LD parses. The published quick-start commands and outputs must equal
-`scripts/quickstart_verified.json`. After changing the quick start, run its commands
-against the pinned image (Docker and network needed; the image is removed afterwards
-unless it was already present) and record what they printed:
+JSON-LD parses. After changing the quick start, run the commands it publishes against
+the pinned image (Docker and network needed; the image is removed afterwards unless it
+was already present) and compare what they print with the outputs the page shows:
 
 ```bash
-python3 scripts/verify_quickstart.py _site --record scripts/quickstart_verified.json
+python3 scripts/verify_quickstart.py
 ```
 
 Explore changed pages in a browser at desktop and 390px width. Check keyboard

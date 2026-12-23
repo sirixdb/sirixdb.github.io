@@ -31,7 +31,6 @@
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   {%- endif %}
   {%- if page.software_application %}
-  {%- comment %} Only verifiable facts: keep softwareVersion at the latest GitHub release. {% endcomment %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,9 +40,7 @@
     "description": {{ site.description | strip_newlines | strip | jsonify }},
     "applicationCategory": "DatabaseApplication",
     "license": "https://opensource.org/licenses/BSD-3-Clause",
-    "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "softwareVersion": "1.0.0-beta7",
     "image": "https://sirix.io/images/og-sirix.png",
     "sameAs": ["https://github.com/sirixdb/sirix", "https://hub.docker.com/r/sirixdb/sirix"]
   }

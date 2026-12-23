@@ -1,6 +1,5 @@
 """Seed defects into a good site and verify that the validation gate kills them."""
 import importlib.util
-import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -130,10 +129,7 @@ class FirstContactMutationTests(unittest.TestCase):
             'robots.txt': 'User-agent: *\nAllow: /\n\nSitemap: https://sirix.io/sitemap.xml\n',
         }
         self.write()
-        self.record = Path(self.directory.name) / 'verified.json'
-        steps = checker.quickstart_steps(self.files['index.html'])
-        self.record.write_text(json.dumps({'steps': [[{'kind': k, 'text': t} for k, t in step] for step in steps]}))
-        self.assertEqual([], checker.check_first_contact(self.root, self.record))
+        self.assertEqual([], checker.check_first_contact(self.root))
 
     def write(self):
         for name, text in self.files.items():
@@ -143,7 +139,7 @@ class FirstContactMutationTests(unittest.TestCase):
         self.assertIn(old, self.files[name])
         self.files[name] = self.files[name].replace(old, new)
         self.write()
-        errors = checker.check_first_contact(self.root, self.record)
+        errors = checker.check_first_contact(self.root)
         self.assertTrue(any(error in message for message in errors), errors)
 
     def test_extracts_commands_without_output(self):
@@ -165,16 +161,6 @@ class FirstContactMutationTests(unittest.TestCase):
 
     def test_pages_publish_different_commands(self):
         self.assert_mutation_killed('docs/getting-started.html', 'docker run --rm img', 'docker run img', 'differs between')
-
-    def test_published_command_differs_from_tested(self):
-        for page in ('index.html', 'docs/getting-started.html'):
-            self.files[page] = self.files[page].replace('-X PUT a', '-X POST a')
-        self.assert_mutation_killed('index.html', '{"a":1}', '{"a":1}', 'differs from the tested one')
-
-    def test_shown_output_differs_from_tested(self):
-        for page in ('index.html', 'docs/getting-started.html'):
-            self.files[page] = self.files[page].replace('{"a":1}', '{"a":2}')
-        self.assert_mutation_killed('index.html', '{"a":2}', '{"a":2}', 'differs from the tested one')
 
     def test_page_missing_from_sitemap(self):
         self.assert_mutation_killed('sitemap.xml', '<url><loc>https://sirix.io/docs/rest-api.html</loc></url>', '',

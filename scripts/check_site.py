@@ -107,7 +107,6 @@ SITEMAP_NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 # benchmark dashboard from sirixdb/sirix (see .github/workflows/jekyll.yml).
 SITEMAP_EXEMPT = {'dashboard/index.html'}
 QUICKSTART_PAGES = ('index.html', 'docs/getting-started.html')
-VERIFIED_QUICKSTART = Path(__file__).resolve().with_name('quickstart_verified.json')
 
 
 class Quickstart(HTMLParser):
@@ -180,7 +179,7 @@ def meta_description(html):
     return match.group(1).strip() if match else ''
 
 
-def check_first_contact(root, verified=VERIFIED_QUICKSTART):
+def check_first_contact(root):
     """Checks for what a first-time visitor and a crawler need from the built site."""
     root = Path(root).resolve()
     errors = []
@@ -205,14 +204,6 @@ def check_first_contact(root, verified=VERIFIED_QUICKSTART):
         published[page] = steps
     if len({json.dumps(steps) for steps in published.values()}) > 1:
         errors.append('quick start differs between ' + ' and '.join(QUICKSTART_PAGES))
-    if verified and not Path(verified).is_file():
-        errors.append(f'{Path(verified).name}: missing; run scripts/verify_quickstart.py --record')
-    elif verified and published.get(QUICKSTART_PAGES[0]):
-        record = json.loads(Path(verified).read_text(encoding='utf-8'))
-        tested = [[(item['kind'], item['text']) for item in step] for step in record['steps']]
-        if published[QUICKSTART_PAGES[0]] != tested:
-            errors.append(f'index.html: published quick start differs from the tested one in {Path(verified).name}; '
-                          're-run scripts/verify_quickstart.py --record')
 
     sitemap = root / 'sitemap.xml'
     if not sitemap.exists():
