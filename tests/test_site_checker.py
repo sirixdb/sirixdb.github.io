@@ -159,6 +159,9 @@ class FirstContactMutationTests(unittest.TestCase):
         self.assert_mutation_killed('index.html', '<section class="band" id="start">',
                                     '<section id="video"></section><section class="band" id="start">', '#start must be')
 
+    def test_quickstart_without_list_end(self):
+        self.assert_mutation_killed('index.html', '</ol>', '', 'quick start (div.qs) not found')
+
     def test_pages_publish_different_commands(self):
         self.assert_mutation_killed('docs/getting-started.html', 'docker run --rm img', 'docker run img', 'differs between')
 

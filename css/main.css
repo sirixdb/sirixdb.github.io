@@ -1484,11 +1484,8 @@ button.diagram-frame__expand { cursor: pointer; pointer-events: auto; }
 .qs .qs__step h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.05rem; line-height: 1.3; }
 .qs .qs__step h3::before { content: counter(qs); display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--color-primary); color: #160b03; font-size: 14px; font-weight: 700; }
 .qs .qs__step > p { margin: 8px 0 0; color: var(--color-text-secondary); font-size: var(--text-sm); }
-.qs__code { background: #0b0c0e; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; overflow: hidden; margin-top: 14px; }
-.qs__bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 38px; padding: 4px 8px 4px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font: 600 11.5px var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: #9aa3b0; }
-.qs__copy { font: 600 12px var(--font-mono); letter-spacing: 0; text-transform: none; color: var(--color-text-secondary); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 4px 10px; cursor: pointer; }
-.qs__copy:hover { color: var(--color-text); background: rgba(255, 255, 255, 0.1); }
-.qs__copy.is-copied { color: var(--color-accent); border-color: var(--color-accent); }
+.qs__code { background: #0b0c0e; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; overflow: hidden; margin: 14px 0 0; }
+.qs__bar { display: flex; align-items: center; min-height: 38px; padding: 4px 8px 4px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font: 600 11.5px var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: #9aa3b0; }
 .qs pre { margin: 0; padding: 14px 16px; font: 13px/1.65 var(--font-mono); color: #e6e6e3; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; }
 .qs .qs-l, .qs .qs-out { display: block; padding-left: 4ch; text-indent: -4ch; }
 .qs .qs-k { color: #F7924A; }

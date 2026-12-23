@@ -22,8 +22,8 @@
     <li class="qs__step">
       <h3>Start a disposable server</h3>
       <p>Authentication off, loopback only, data removed on exit. Leave this terminal open, and open a second terminal for the next steps.</p>
-      <div class="qs__code">
-        <div class="qs__bar"><span>Terminal 1</span><button type="button" class="qs__copy" hidden aria-live="polite" aria-label="Copy the command of step 1">Copy</button></div>
+      <div class="qs__code code-block">
+        <div class="qs__bar"><span>Terminal 1</span></div>
         <pre><span class="qs-cmd"><span class="qs-l"><span class="qs-k">docker</span> run --rm --name sirix-first-run \
 </span><span class="qs-l">  -p 127.0.0.1:9443:9443 \
 </span><span class="qs-l">  -e SIRIX_AUTH_MODE=none \
@@ -34,8 +34,8 @@
     <li class="qs__step">
       <h3>Store a document: revision 1</h3>
       <p>Any JSON document becomes a versioned resource.</p>
-      <div class="qs__code">
-        <div class="qs__bar"><span>Terminal 2</span><button type="button" class="qs__copy" hidden aria-live="polite" aria-label="Copy the command of step 2">Copy</button></div>
+      <div class="qs__code code-block">
+        <div class="qs__bar"><span>Terminal 2</span></div>
         <pre><span class="qs-cmd"><span class="qs-l"><span class="qs-k">curl</span> -X PUT localhost:9443/shop/doc \
 </span><span class="qs-l">  -H <span class="qs-s">'Content-Type: application/json'</span> \
 </span><span class="qs-l">  -d <span class="qs-s">'{"price":999}'</span>
@@ -46,8 +46,8 @@
     <li class="qs__step">
       <h3>Change it: revision 2</h3>
       <p>An update query commits a new revision. Nothing is overwritten.</p>
-      <div class="qs__code">
-        <div class="qs__bar"><span>Terminal 2</span><button type="button" class="qs__copy" hidden aria-live="polite" aria-label="Copy the command of step 3">Copy</button></div>
+      <div class="qs__code code-block">
+        <div class="qs__bar"><span>Terminal 2</span></div>
         <pre><span class="qs-cmd"><span class="qs-l"><span class="qs-k">curl</span> -X POST localhost:9443/ \
 </span><span class="qs-l">  -H <span class="qs-s">'Content-Type: application/json'</span> \
 </span><span class="qs-l">  -d <span class="qs-s">'{"query":"replace json value of jn:doc(\"shop\",\"doc\").price with 899"}'</span>
@@ -58,8 +58,8 @@
     <li class="qs__step">
       <h3>Go back, and see what changed</h3>
       <p>Read revision 1 as it was, then ask for the diff between revisions 1 and 2.</p>
-      <div class="qs__code">
-        <div class="qs__bar"><span>Terminal 2</span><button type="button" class="qs__copy" hidden aria-live="polite" aria-label="Copy the commands of step 4">Copy</button></div>
+      <div class="qs__code code-block">
+        <div class="qs__bar"><span>Terminal 2</span></div>
         <pre><span class="qs-cmd"><span class="qs-l"><span class="qs-k">curl</span> <span class="qs-s">'localhost:9443/shop/doc?revision=1'</span>
 </span></span><span class="qs-out">{"price":999}
 </span><span class="qs-cmd"><span class="qs-l"><span class="qs-k">curl</span> <span class="qs-s">'localhost:9443/shop/doc/diff?first-revision=1&amp;second-revision=2'</span>

@@ -144,10 +144,11 @@ class Quickstart(HTMLParser):
 def quickstart_steps(html):
     """Return the quick start as [[(kind, text), ...] per step] from a built page."""
     start = html.find('<div class="qs"')
-    if start < 0:
+    end = html.find('</ol>', start) if start >= 0 else -1
+    if end < 0:
         return []
     parser = Quickstart()
-    parser.feed(html[start:html.index('</ol>', start)])
+    parser.feed(html[start:end])
     return [[tuple(item) for item in step] for step in parser.steps if step]
 
 
@@ -250,6 +251,7 @@ def check_first_contact(root):
         elif others:
             errors.append(f'{key}: description is not its own (same as {others[0]})')
 
+    home_json_ld = {}
     for path in sorted(root.rglob('*.html')):
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',
                                 path.read_text(encoding='utf-8'), re.S):
@@ -258,10 +260,9 @@ def check_first_contact(root):
             except json.JSONDecodeError as error:
                 errors.append(f'{path.relative_to(root).as_posix()}: JSON-LD does not parse: {error}')
                 continue
-            if path.name == 'index.html' and path.parent == root:
-                published['json-ld'] = data
-    data = published.get('json-ld') or {}
-    if data.get('@type') != 'SoftwareApplication' or data.get('name') != 'SirixDB':
+            if path.name == 'index.html' and path.parent == root and isinstance(data, dict):
+                home_json_ld = data
+    if home_json_ld.get('@type') != 'SoftwareApplication' or home_json_ld.get('name') != 'SirixDB':
         errors.append('index.html: SoftwareApplication JSON-LD for SirixDB missing')
     return sorted(set(errors))
 
