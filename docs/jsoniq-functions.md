@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: JSONiq Function Reference
 title: SirixDB - JSONiq Function Reference
+description: "Reference of the JSONiq and SirixDB extension functions (jn: and sdb:) for storing data, opening revisions, temporal navigation, diffs and indexes."
 ---
 
 [Edit this page on GitHub](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/jsoniq-functions.md)

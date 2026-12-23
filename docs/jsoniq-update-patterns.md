@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: JSONiq Update Patterns
 title: SirixDB - JSONiq Update Patterns
+description: JSONiq update patterns for nested fields and array items in SirixDB, and how to read the revisions each update creates.
 ---
 
 Update nested fields and array items in an order, then read the revisions SirixDB kept.

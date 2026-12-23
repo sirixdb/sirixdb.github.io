@@ -5,19 +5,21 @@ description: >-
   Open-source, embeddable database that keeps every revision immutable and
   queryable: fast bitemporal analytics (transaction and valid time), time-travel queries,
   field-level diffs, and safe undo for AI agents.
+software_application: true
 ---
 <div class="lp" id="top">
 <!-- ================= HERO ================= -->
 <section class="lp-hero" aria-labelledby="hero-title">
   <div class="lp-container lp-hero__grid">
     <div class="lp-hero__text">
-      <div class="kicker lp-hero__kicker">Fast bitemporal analytics <span class="lp-hero__kicker-sep">·</span> open source</div>
+      <div class="kicker lp-hero__kicker">Open-source bitemporal database <span class="lp-hero__kicker-sep">·</span> JSON&nbsp;&amp;&nbsp;XML</div>
       <h1 id="hero-title" data-pos-slot="h1">Every change kept. <span class="grad">Every version queryable.</span></h1>
-      <p class="lp-hero__lede">Query any past state of your JSON and XML documents &mdash; as it was recorded, or as it was true &mdash; see exactly which fields changed, and let AI agents edit real data you can always undo. Every change is an immutable revision. Open source and embeddable.</p>
+      <p class="lp-hero__lede">An embeddable database that keeps every revision of your JSON and XML documents. Read any past state &mdash; as it was recorded, or as it was true &mdash; and see exactly which fields changed. Every change is an immutable revision you can diff and undo, including edits made by AI agents.</p>
       <div class="lp-hero__actions">
-        <a class="lp-btn lp-btn--primary" href="#start">Run it in one command</a>
+        <a class="lp-btn lp-btn--primary" href="#start">Time travel in 60 seconds</a>
         <a class="lp-btn lp-btn--ghost" href="https://demo.sirix.io">Try the live demo</a>
       </div>
+      <p class="trust trust--hero"><span>BSD-3 licensed</span><span>1,200+ GitHub stars</span><span>REST &middot; JSONiq &middot; Java &middot; MCP</span></p>
       <ul class="pillars" aria-label="What sets SirixDB apart">
         <li><a href="#cap-bitemporal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><circle cx="14" cy="10" r="2.5"/><path d="M14 12.5V20M4 10h7.5" stroke-dasharray="2 2"/></svg><b>Bitemporal</b><span>What you knew, and when it was true &mdash; both time axes in one query.</span></a></li>
         <li><a href="#cap-diff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v7M8.5 7.5h7M8.5 17h7"/></svg><b>Field-level change tracking</b><span>Every field keeps its identity. Diff any two revisions node by node.</span></a></li>
@@ -46,6 +48,20 @@ description: >-
     </div>
 
 
+  </div>
+</section>
+
+<!-- ================= TIME TRAVEL IN 60 SECONDS (#start) ================= -->
+<section class="band band--alt band--first" id="start" aria-labelledby="s-h">
+  <div class="lp-container">
+    <div class="reveal">
+{% include quickstart.html heading_id="s-h" kicker="Try it now &middot; no sign-up" %}
+    </div>
+    <div class="alt-paths reveal">
+      <div class="alt"><h4>Embed it</h4><p><code>io.sirix:sirix-core:1.0.0-beta7</code> on JDK 25. A runnable example commits two revisions and reads the first back.</p></div>
+      <div class="alt"><h4>CLI &amp; JSONiq shell</h4><p><code>sirix-cli</code> and <code>sirix-shell</code>, as JARs or instant-start native binaries.</p></div>
+      <div class="alt"><h4>Live demo</h4><p>Browse revisions, run queries and see structured diffs at <a href="https://demo.sirix.io">demo.sirix.io</a>.</p></div>
+    </div>
   </div>
 </section>
 
@@ -565,37 +581,6 @@ description: >-
   </div>
 </section>
 
-<!-- ================= GETTING STARTED ================= -->
-<section class="band band--alt" id="start" aria-labelledby="s-h">
-  <div class="lp-container">
-    <div class="sec-head reveal">
-      <div class="kicker">Getting started</div>
-      <h2 class="h2" id="s-h">From zero to time travel in three commands.</h2>
-      <p class="sub">A disposable local server with authentication off, for evaluation on Linux x86-64. Production setup with OAuth2 is in the operations guide.</p>
-    </div>
-    <div class="steps reveal">
-      <div class="step"><h3>Start the server</h3><p>Pinned image, loopback only, data removed on exit.</p>
-        <div class="code"><div class="code__head"><span>Shell</span></div><pre><span class="k">docker</span> run --rm --name sirix-first-run -p 127.0.0.1:9443:9443 \
-  -e SIRIX_AUTH_MODE=none \
-  sirixdb/sirix@sha256:76cb3ec3f8c1efa2d62b526962ff5fed1f7b3f7436bb34db4685abc7320ad33a</pre></div></div>
-      <div class="step"><h3>Write revision 1</h3><p>Any JSON document becomes a versioned resource.</p>
-        <div class="code"><div class="code__head"><span>Shell</span></div><pre><span class="k">curl</span> -X PUT localhost:9443/first-run/message \
-  -H <span class="s">'Content-Type: application/json'</span> \
-  -d <span class="s">'{"message":"hello"}'</span></pre></div></div>
-      <div class="step"><h3>Change it, then go back</h3><p>An update query commits revision 2; revision 1 stays readable.</p>
-        <div class="code"><div class="code__head"><span>Shell</span></div><pre><span class="k">curl</span> -X POST localhost:9443/ \
-  -H <span class="s">'Content-Type: application/json'</span> -d <span class="s">"{\"query\":\"replace json value of jn:doc('first-run','message').message with 'hi'\"}"</span>
-<span class="k">curl</span> <span class="s">'localhost:9443/first-run/message?revision=1'</span>
-<span class="c"># -> {"message":"hello"}</span></pre></div></div>
-    </div>
-    <div class="alt-paths reveal">
-      <div class="alt"><h4>Embed it</h4><p><code>io.sirix:sirix-core:1.0.0-beta7</code> on JDK 25. A runnable example commits two revisions and reads the first back.</p></div>
-      <div class="alt"><h4>CLI &amp; JSONiq shell</h4><p><code>sirix-cli</code> and <code>sirix-shell</code>, as JARs or instant-start native binaries.</p></div>
-      <div class="alt"><h4>Live demo</h4><p>Browse revisions, run queries and see structured diffs at <a href="https://demo.sirix.io">demo.sirix.io</a>.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= CTA ================= -->
 <section class="lp-cta" aria-labelledby="cta-h">
   <div class="lp-container">
@@ -606,7 +591,7 @@ description: >-
       <a class="lp-btn lp-btn--ghost" href="https://github.com/sirixdb/sirix">Star on GitHub</a>
       <a class="lp-btn lp-btn--ghost" href="https://discord.gg/yC33wVpv7t">Join Discord</a>
     </div>
-    <p class="trust reveal"><span>1,200+ GitHub stars</span><span>59,000+ Docker pulls</span><span>23 contributors</span><span>BSD-3 licensed</span></p>
+    <p class="trust reveal"><span>1,200+ GitHub stars</span><span>69,000+ Docker pulls</span><span>50+ contributors</span><span>BSD-3 licensed</span></p>
   </div>
 </section>
 </div>

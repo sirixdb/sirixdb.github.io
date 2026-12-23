@@ -1,0 +1,22 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment %}
+  Every HTML page Jekyll renders: site.html_pages iterates the pages whose output is
+  HTML, so this file, robots.txt and the feed stay out on their own, and the one page
+  excluded by a `sitemap: false` marker is the /dashboard/ placeholder, which deployment
+  replaces with the benchmark dashboard from sirixdb/sirix. scripts/check_site.py checks
+  that each built HTML page is listed and that every listed URL exists.
+{% endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign pages = site.html_pages | where_exp: "p", "p.sitemap != false" | sort: "url" %}
+{%- for p in pages %}
+  <url><loc>{{ p.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc></url>
+{%- endfor %}
+{%- for post in site.posts %}
+  {%- unless post.sitemap == false %}
+  <url><loc>{{ post.url | absolute_url | xml_escape }}</loc><lastmod>{{ post.date | date_to_xmlschema }}</lastmod></url>
+  {%- endunless %}
+{%- endfor %}
+</urlset>

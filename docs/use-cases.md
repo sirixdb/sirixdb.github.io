@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: Use Cases
 title: SirixDB - Real-World Use Cases for Bitemporal Data
+description: "Where bitemporal history matters: regulated finance, healthcare, legal, supply chain, analytics and configuration management, with transaction time and valid time explained."
 ---
 
 [Edit document on Github](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/use-cases.md)

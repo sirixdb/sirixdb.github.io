@@ -1,0 +1,71 @@
+{%- comment -%}
+  "Time travel in 60 seconds": the one quick start, shared by the homepage (#start)
+  and docs/getting-started.md. Parameters: heading_id (required), kicker.
+
+  Every .qs-cmd is a published command and every .qs-out is the output it printed.
+  scripts/verify_quickstart.py runs the commands literally against the pinned image and
+  compares the outputs; scripts/check_site.py checks that both pages publish the same
+  commands. Copy buttons copy the .qs-cmd text of their step only, never .qs-out.
+  Each .qs-l is one source line; its trailing newline keeps copy-by-selection exact.
+  Swap the digest for sirixdb/sirix:1.0.0 once that tag exists.
+{%- endcomment -%}
+<div class="qs" markdown="0">
+  <div class="qs__head">
+    {%- if include.kicker %}
+    <div class="kicker">{{ include.kicker }}</div>
+    {%- endif %}
+    <h2 class="h2" id="{{ include.heading_id }}">Time travel in 60 seconds.</h2>
+    <p class="qs__sub">One command to start the server, four to time travel. Store a document, change it, read the old version back and get the exact field that changed. A disposable local server for evaluation. A production setup with OAuth2 is described under <a href="/docs/getting-started.html#rest-api">REST API with authentication</a>.</p>
+    <p class="qs__platform"><b>Works today on Linux x86-64 with Docker.</b> The image is published for x86-64 (amd64) only; other platforms are not tested yet.</p>
+  </div>
+  <ol class="qs__steps">
+    <li class="qs__step">
+      <h3>Start a disposable server</h3>
+      <p>Authentication off, loopback only, data removed on exit. Leave this terminal open, and open a second terminal for the next steps.</p>
+      <div class="qs__code code-block">
+        <div class="qs__bar"><span>Terminal 1</span></div>
+        <pre><span class="qs-cmd"><span class="qs-l"><span class="qs-k">docker</span> run --rm --name sirix-first-run \
+</span><span class="qs-l">  -p 127.0.0.1:9443:9443 \
+</span><span class="qs-l">  -e SIRIX_AUTH_MODE=none \
+</span><span class="qs-l">  sirixdb/sirix@sha256:<wbr><span class="qs-hash">76cb3ec3f8c1efa2d62b526962ff5fed1f7b3f7436bb34db4685abc7320ad33a</span>
+</span></span></pre>
+      </div>
+    </li>
+    <li class="qs__step">
+      <h3>Store a document: revision 1</h3>
+      <p>Any JSON document becomes a versioned resource.</p>
+      <div class="qs__code code-block">
+        <div class="qs__bar"><span>Terminal 2</span></div>
+        <pre><span class="qs-cmd"><span class="qs-l"><span class="qs-k">curl</span> -X PUT localhost:9443/shop/doc \
+</span><span class="qs-l">  -H <span class="qs-s">'Content-Type: application/json'</span> \
+</span><span class="qs-l">  -d <span class="qs-s">'{"price":999}'</span>
+</span></span><span class="qs-out">{"price":999}
+</span></pre>
+      </div>
+    </li>
+    <li class="qs__step">
+      <h3>Change it: revision 2</h3>
+      <p>An update query commits a new revision. Nothing is overwritten.</p>
+      <div class="qs__code code-block">
+        <div class="qs__bar"><span>Terminal 2</span></div>
+        <pre><span class="qs-cmd"><span class="qs-l"><span class="qs-k">curl</span> -X POST localhost:9443/ \
+</span><span class="qs-l">  -H <span class="qs-s">'Content-Type: application/json'</span> \
+</span><span class="qs-l">  -d <span class="qs-s">'{"query":"replace json value of jn:doc(\"shop\",\"doc\").price with 899"}'</span>
+</span></span><span class="qs-out">{"rest":[]}
+</span></pre>
+      </div>
+    </li>
+    <li class="qs__step">
+      <h3>Go back, and see what changed</h3>
+      <p>Read revision 1 as it was, then ask for the diff between revisions 1 and 2.</p>
+      <div class="qs__code code-block">
+        <div class="qs__bar"><span>Terminal 2</span></div>
+        <pre><span class="qs-cmd"><span class="qs-l"><span class="qs-k">curl</span> <span class="qs-s">'localhost:9443/shop/doc?revision=1'</span>
+</span></span><span class="qs-out">{"price":999}
+</span><span class="qs-cmd"><span class="qs-l"><span class="qs-k">curl</span> <span class="qs-s">'localhost:9443/shop/doc/diff?first-revision=1&amp;second-revision=2'</span>
+</span></span><span class="qs-out">{"database":"shop","resource":"doc","old-revision":1,"new-revision":2,"diffs":[{"update":{"nodeKey":2,"path":"/price","type":"number","value":899}}]}
+</span></pre>
+      </div>
+    </li>
+  </ol>
+</div>

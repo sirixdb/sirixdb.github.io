@@ -99,5 +99,134 @@ class SiteMutationTests(unittest.TestCase):
         self.assertEqual([], checker.check_site(self.root)['errors'])
 
 
+QUICKSTART = ('<div class="qs"><ol>'
+              '<li><pre><span class="qs-cmd"><span class="qs-l">docker run --rm img\n</span></span></pre></li>'
+              '<li><pre><span class="qs-cmd"><span class="qs-l"><span class="k">curl</span> -X PUT a \\\n</span>'
+              '<span class="qs-l">  -d \'{}\'\n</span></span><span class="qs-out">{"a":1}\n</span></pre></li>'
+              '</ol></div>')
+HEAD = '<head><meta name="description" content="{}"></head>'
+JSON_LD = ('<script type="application/ld+json">{"@type": "SoftwareApplication", "name": "SirixDB", '
+           '"applicationCategory": "DatabaseApplication", '
+           '"license": "https://opensource.org/licenses/BSD-3-Clause", '
+           '"offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>')
+
+
+class FirstContactMutationTests(unittest.TestCase):
+    """Seed defects into a minimal first-contact site and verify each is reported."""
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name) / 'site'
+        (self.root / 'docs').mkdir(parents=True)
+        self.files = {
+            'index.html': HEAD.format('Home') + JSON_LD +
+                          '<section class="lp-hero"><h1>Every change kept.</h1><p>Open-source bitemporal database</p></section>'
+                          '<section class="band" id="start">' + QUICKSTART + '</section><section id="later"></section>',
+            'docs/getting-started.html': HEAD.format('Start in a minute') + QUICKSTART,
+            'docs/rest-api.html': HEAD.format('REST reference'),
+            'sitemap.xml': '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                           '<url><loc>https://sirix.io/</loc></url>'
+                           '<url><loc>https://sirix.io/docs/getting-started.html</loc></url>'
+                           '<url><loc>https://sirix.io/docs/rest-api.html</loc></url></urlset>',
+            'robots.txt': 'User-agent: *\nAllow: /\n\nSitemap: https://sirix.io/sitemap.xml\n',
+        }
+        self.write()
+        self.assertEqual([], checker.check_first_contact(self.root))
+
+    def write(self):
+        for name, text in self.files.items():
+            (self.root / name).write_text(text)
+
+    def assert_mutation_killed(self, name, old, new, error):
+        self.assertIn(old, self.files[name])
+        self.files[name] = self.files[name].replace(old, new)
+        self.write()
+        errors = checker.check_first_contact(self.root)
+        self.assertTrue(any(error in message for message in errors), errors)
+
+    def test_extracts_commands_without_output(self):
+        steps, problem = checker.quickstart_steps(self.files['index.html'])
+        self.assertIsNone(problem)
+        self.assertEqual([[('qs-cmd', 'docker run --rm img')],
+                          [('qs-cmd', "curl -X PUT a \\\n  -d '{}'"), ('qs-out', '{"a":1}')]], steps)
+
+    def test_a_nested_list_in_a_step_does_not_truncate_the_quick_start(self):
+        nested = QUICKSTART.replace('<li><pre>', '<li><ol><li>read this first</li></ol><pre>', 1)
+        steps, problem = checker.quickstart_steps(nested)
+        self.assertIsNone(problem)
+        self.assertEqual([[('qs-cmd', 'docker run --rm img')],
+                          [('qs-cmd', "curl -X PUT a \\\n  -d '{}'"), ('qs-out', '{"a":1}')]], steps)
+
+    def test_first_screen_without_database(self):
+        self.assert_mutation_killed('index.html', 'bitemporal database', 'bitemporal analytics', 'never says "database"')
+
+    def test_database_below_first_screen_does_not_count(self):
+        self.files['index.html'] = self.files['index.html'].replace('</section><section id="later">',
+                                                                      '<p>database</p></section><section id="later">')
+        self.assert_mutation_killed('index.html', 'bitemporal database', 'bitemporal analytics', 'never says "database"')
+
+    def test_start_not_after_first_screen(self):
+        self.assert_mutation_killed('index.html', '<section class="band" id="start">',
+                                    '<section id="video"></section><section class="band" id="start">', '#start must be')
+
+    def test_quickstart_block_missing(self):
+        self.assert_mutation_killed('index.html', '<div class="qs">', '<div>',
+                                    'quick start (div.qs) not found')
+
+    def test_quickstart_block_unterminated(self):
+        self.assert_mutation_killed('index.html', '</ol></div>', '</ol>',
+                                    'quick start (div.qs) publishes no complete step list')
+
+    def test_pages_publish_different_commands(self):
+        self.assert_mutation_killed('docs/getting-started.html', 'docker run --rm img', 'docker run img', 'differs between')
+
+    def test_page_missing_from_sitemap(self):
+        self.assert_mutation_killed('sitemap.xml', '<url><loc>https://sirix.io/docs/rest-api.html</loc></url>', '',
+                                    'docs/rest-api.html is not listed')
+
+    def test_sitemap_lists_missing_page(self):
+        self.assert_mutation_killed('sitemap.xml', 'docs/rest-api.html</loc>', 'docs/rest.html</loc>', '(404)')
+
+    def test_robots_without_sitemap(self):
+        self.assert_mutation_killed('robots.txt', 'Sitemap: https://sirix.io/sitemap.xml', '',
+                                    'missing "Sitemap: https://sirix.io/sitemap.xml"')
+
+    def test_robots_missing(self):
+        (self.root / 'robots.txt').unlink()
+        self.assertIn('robots.txt: missing', checker.check_first_contact(self.root))
+
+    def test_homepage_missing(self):
+        (self.root / 'index.html').unlink()
+        self.assertIn('index.html: missing', checker.check_first_contact(self.root))
+
+    def test_docs_page_reuses_description(self):
+        self.assert_mutation_killed('docs/rest-api.html', 'REST reference', 'Start in a minute', 'not its own')
+
+    def test_docs_page_without_description(self):
+        self.assert_mutation_killed('docs/rest-api.html', HEAD.format('REST reference'), '<head></head>',
+                                    'missing meta description')
+
+    def test_json_ld_does_not_parse(self):
+        self.assert_mutation_killed('index.html', 'ld+json">{', 'ld+json">{,', 'does not parse')
+
+    def test_json_ld_wrong_application_category(self):
+        self.assert_mutation_killed('index.html', '"DatabaseApplication"', '"WebApplication"',
+                                    "applicationCategory is 'WebApplication', not 'DatabaseApplication'")
+
+    def test_json_ld_wrong_license(self):
+        self.assert_mutation_killed('index.html', 'https://opensource.org/licenses/BSD-3-Clause',
+                                    'https://opensource.org/licenses/MIT',
+                                    "license is 'https://opensource.org/licenses/MIT'")
+
+    def test_json_ld_without_free_offer(self):
+        self.assert_mutation_killed('index.html',
+                                    ', "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}', '',
+                                    "offers.price is None, not '0'")
+
+    def test_json_ld_missing(self):
+        self.assert_mutation_killed('index.html', JSON_LD, '', 'JSON-LD for SirixDB missing')
+
+
 if __name__ == '__main__':
     unittest.main()

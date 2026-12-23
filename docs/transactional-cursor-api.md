@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: Transactional cursor-based API
 title: SirixDB - Transactional cursor-based API
+description: "Use SirixDB's transactional cursor API in Java: create databases and resources, navigate nodes along spatial and temporal axes, open specific revisions, serialize and diff."
 ---
 
 [Edit document on Github](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/transactional-cursor-api.md)

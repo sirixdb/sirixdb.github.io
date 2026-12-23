@@ -203,7 +203,11 @@
         btn.textContent = 'Select and copy';
         return;
       }
-      navigator.clipboard.writeText(pre.textContent).then(function() {
+      var commands = pre.querySelectorAll('.qs-cmd');
+      var text = commands.length
+        ? Array.prototype.map.call(commands, function(cmd) { return cmd.textContent.replace(/\n$/, ''); }).join('\n')
+        : pre.textContent;
+      navigator.clipboard.writeText(text).then(function() {
         btn.textContent = 'Copied!';
         btn.classList.add('copied');
         setTimeout(function() {

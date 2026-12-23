@@ -328,6 +328,8 @@
 .lp .cmp th.sirix, .lp .cmp td.sirix { min-width: 190px; }
 .lp .cmp .refs a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--border-strong); margin-right: 6px; }
 .lp .tbl-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+.lp .tbl-note a { text-decoration: underline; text-underline-offset: 2px; }
+.lp .qs__sub a, .lp .alt p a { text-decoration: underline; text-underline-offset: 2px; }
 .lp .facts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
 .lp .fact { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
 .lp .fact b { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
@@ -360,21 +362,19 @@
 @media (max-width: 600px) {
   .lp .uses { grid-template-columns: minmax(0,1fr); }
 }
-.lp .steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; counter-reset: st; }
-.lp .step { min-width: 0; }
-.lp .step .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.lp .step h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
-.lp .step h3::before { counter-increment: st; content: counter(st); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #160b03; font-size: 14px; }
-.lp .step p { color: var(--text-2); font-size: 14px; margin-top: 8px; }
 .lp .alt-paths { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
 .lp .alt { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: var(--surface); min-width: 0; }
 .lp .alt h4 { font-size: .98rem; margin-bottom: 6px; }
 .lp .alt p { font-size: 13.5px; color: var(--text-2); }
 @media (max-width: 960px) {
-  .lp .steps, .lp .alt-paths { grid-template-columns: minmax(0,1fr); }
+  .lp .alt-paths { grid-template-columns: minmax(0,1fr); }
 }
 .lp .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 28px; font: 600 13px var(--font-mono); color: var(--muted); }
 .lp .trust span::before { content: "\2022"; color: var(--orange); margin-right: 8px; }
+.lp .trust.trust--hero { justify-content: flex-start; margin-top: 18px; }
+.lp section.band.band--first { padding-top: 64px; }
+.lp .qs__head { margin-bottom: 40px; }
+.lp .qs__sub { font-size: 1.1rem; margin-top: 14px; max-width: 46em; }
 .lp .lp-cta { text-align: center; padding: 100px 0; }
 .lp .lp-cta h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }
 .lp .lp-cta p { color: var(--text-2); margin-top: 14px; font-size: 1.1rem; }

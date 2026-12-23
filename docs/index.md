@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: Documentation
 title: SirixDB - Documentation
+description: "Introduction to SirixDB: why it keeps every revision of your data, how it versions pages, and links to the API documentation and publications."
 ---
 
 [Edit document on Github](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/index.md)

@@ -22,12 +22,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css?v=9">
+  <link rel="stylesheet" href="/css/main.css?v=10">
   {%- if page.layout == 'landing-page' %}
-  <link rel="stylesheet" href="/css/landing.css?v=2">
+  <link rel="stylesheet" href="/css/landing.css?v=3">
   {%- endif %}
   {%- if page.url == '/contact.html' %}
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  {%- endif %}
+  {%- if page.software_application %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SirixDB",
+    "url": "https://sirix.io/",
+    "description": {{ site.description | strip_newlines | strip | jsonify }},
+    "applicationCategory": "DatabaseApplication",
+    "license": "https://opensource.org/licenses/BSD-3-Clause",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "image": "https://sirix.io/images/og-sirix.png",
+    "sameAs": ["https://github.com/sirixdb/sirix", "https://hub.docker.com/r/sirixdb/sirix"]
+  }
+  </script>
   {%- endif %}
 </head>

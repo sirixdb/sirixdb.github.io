@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: REST API
 title: SirixDB - REST API
+description: "Reference for the SirixDB REST API: create, read, update and delete JSON and XML resources, query with JSONiq, read past revisions, diff revisions and authenticate with OAuth2."
 ---
 
 [Edit this page on GitHub](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/rest-api.md)
@@ -495,5 +496,5 @@ Roles can be scoped to a specific database by prefixing: `shop-create`, `shop-vi
 
 ## Quick Setup
 
-Follow the [REST quickstart](/docs/getting-started.html#rest-api) to start SirixDB
-and Keycloak, obtain a token, store a resource and query its revisions.
+Follow [REST API with authentication](/docs/getting-started.html#rest-api) to start
+SirixDB and Keycloak, obtain a token, store a resource and query its revisions.

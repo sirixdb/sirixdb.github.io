@@ -51,6 +51,21 @@ mutate valid fixtures (broken anchors/assets, duplicate IDs, heading gaps and re
 feed URLs) so regressions in the checker cannot silently turn these failures green.
 These targeted mutation tests are not a general mutation-coverage measurement.
 
+The checker also covers what a first-time visitor and a crawler need: the homepage's
+first screen says "database", the quick start (`#start`) is the next section, the
+homepage and Docs › Getting Started publish the same quick start
+(`_includes/quickstart.html`), `sitemap.xml` lists every page and nothing missing,
+`robots.txt` names the sitemap, every docs page has its own description, every JSON-LD
+block parses, and the homepage's SoftwareApplication block names SirixDB with the
+DatabaseApplication category, the BSD-3-Clause license and price 0. After changing the
+quick start, run the commands it publishes against the pinned image (Docker and network
+needed; the image is removed afterwards unless it was already present) and compare what
+they print with the outputs the page shows:
+
+```bash
+python3 scripts/verify_quickstart.py
+```
+
 Explore changed pages in a browser at desktop and 390px width. Check keyboard
 navigation, closed mobile menus, scrollable tables/code, diagram dialogs and the
 contact form with blocked third-party scripts. With the preview served at port

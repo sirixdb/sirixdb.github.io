@@ -2,6 +2,7 @@
 layout: documentation
 doctitle: Architecture
 title: SirixDB - Architecture
+description: "How SirixDB stores versioned JSON and XML trees: revisions that share unchanged pages through copy-on-write path copying, sliding snapshot versioning, transactions and revision-scoped indexes."
 ---
 
 [Edit this page on GitHub](https://github.com/sirixdb/sirixdb.github.io/edit/master/docs/architecture.md)
