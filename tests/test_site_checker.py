@@ -105,7 +105,10 @@ QUICKSTART = ('<div class="qs"><ol>'
               '<span class="qs-l">  -d \'{}\'\n</span></span><span class="qs-out">{"a":1}\n</span></pre></li>'
               '</ol></div>')
 HEAD = '<head><meta name="description" content="{}"></head>'
-JSON_LD = '<script type="application/ld+json">{"@type": "SoftwareApplication", "name": "SirixDB"}</script>'
+JSON_LD = ('<script type="application/ld+json">{"@type": "SoftwareApplication", "name": "SirixDB", '
+           '"applicationCategory": "DatabaseApplication", '
+           '"license": "https://opensource.org/licenses/BSD-3-Clause", '
+           '"offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>')
 
 
 class FirstContactMutationTests(unittest.TestCase):
@@ -205,7 +208,21 @@ class FirstContactMutationTests(unittest.TestCase):
                                     'missing meta description')
 
     def test_json_ld_does_not_parse(self):
-        self.assert_mutation_killed('index.html', '"name": "SirixDB"}', '"name": "SirixDB",}', 'does not parse')
+        self.assert_mutation_killed('index.html', 'ld+json">{', 'ld+json">{,', 'does not parse')
+
+    def test_json_ld_wrong_application_category(self):
+        self.assert_mutation_killed('index.html', '"DatabaseApplication"', '"WebApplication"',
+                                    "applicationCategory is 'WebApplication', not 'DatabaseApplication'")
+
+    def test_json_ld_wrong_license(self):
+        self.assert_mutation_killed('index.html', 'https://opensource.org/licenses/BSD-3-Clause',
+                                    'https://opensource.org/licenses/MIT',
+                                    "license is 'https://opensource.org/licenses/MIT'")
+
+    def test_json_ld_without_free_offer(self):
+        self.assert_mutation_killed('index.html',
+                                    ', "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}', '',
+                                    "offers.price is None, not '0'")
 
     def test_json_ld_missing(self):
         self.assert_mutation_killed('index.html', JSON_LD, '', 'JSON-LD for SirixDB missing')

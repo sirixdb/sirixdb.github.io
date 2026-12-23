@@ -107,6 +107,9 @@ SITEMAP_NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 # benchmark dashboard from sirixdb/sirix (see .github/workflows/jekyll.yml).
 SITEMAP_EXEMPT = {'dashboard/index.html'}
 QUICKSTART_PAGES = ('index.html', 'docs/getting-started.html')
+REQUIRED_JSON_LD = {'applicationCategory': 'DatabaseApplication',
+                    'license': 'https://opensource.org/licenses/BSD-3-Clause',
+                    'offers.price': '0'}
 
 
 class Quickstart(HTMLParser):
@@ -277,6 +280,12 @@ def check_first_contact(root):
                 home_json_ld = data
     if home_json_ld.get('@type') != 'SoftwareApplication' or home_json_ld.get('name') != 'SirixDB':
         errors.append('index.html: SoftwareApplication JSON-LD for SirixDB missing')
+    else:
+        offers = home_json_ld.get('offers')
+        facts = {**home_json_ld, 'offers.price': offers.get('price') if isinstance(offers, dict) else None}
+        for field, expected in REQUIRED_JSON_LD.items():
+            if facts.get(field) != expected:
+                errors.append(f'index.html: JSON-LD {field} is {facts.get(field)!r}, not {expected!r}')
     return sorted(set(errors))
 
 
