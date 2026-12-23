@@ -19,9 +19,9 @@ The API docs can be found [here](https://pysirix.readthedocs.io/).
 
 ## Setting up SirixDB locally
 
-Use the current [REST quickstart](/docs/getting-started.html#rest-api) to start
-SirixDB and Keycloak. The bundled Compose configuration serves local HTTP on
-`http://localhost:9443`. Configure TLS and credentials for remote deployments.
+Use the current [REST API with authentication](/docs/getting-started.html#rest-api)
+setup to start SirixDB and Keycloak. The bundled Compose configuration serves local
+HTTP on `http://localhost:9443`. Configure TLS and credentials for remote deployments.
 
 The [Python client source](https://github.com/sirixdb/sirix-python-client)
 defines its own release API. Check compatibility with your server version:

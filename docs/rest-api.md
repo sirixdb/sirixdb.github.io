@@ -496,5 +496,5 @@ Roles can be scoped to a specific database by prefixing: `shop-create`, `shop-vi
 
 ## Quick Setup
 
-Follow the [REST quickstart](/docs/getting-started.html#rest-api) to start SirixDB
-and Keycloak, obtain a token, store a resource and query its revisions.
+Follow [REST API with authentication](/docs/getting-started.html#rest-api) to start
+SirixDB and Keycloak, obtain a token, store a resource and query its revisions.

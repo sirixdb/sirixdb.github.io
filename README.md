@@ -55,10 +55,12 @@ The checker also covers what a first-time visitor and a crawler need: the homepa
 first screen says "database", the quick start (`#start`) is the next section, the
 homepage and Docs › Getting Started publish the same quick start
 (`_includes/quickstart.html`), `sitemap.xml` lists every page and nothing missing,
-`robots.txt` names the sitemap, every docs page has its own description, and the
-JSON-LD parses. After changing the quick start, run the commands it publishes against
-the pinned image (Docker and network needed; the image is removed afterwards unless it
-was already present) and compare what they print with the outputs the page shows:
+`robots.txt` names the sitemap, every docs page has its own description, every JSON-LD
+block parses, and the homepage's SoftwareApplication block names SirixDB with the
+DatabaseApplication category, the BSD-3-Clause license and price 0. After changing the
+quick start, run the commands it publishes against the pinned image (Docker and network
+needed; the image is removed afterwards unless it was already present) and compare what
+they print with the outputs the page shows:
 
 ```bash
 python3 scripts/verify_quickstart.py
