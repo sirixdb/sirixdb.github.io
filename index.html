@@ -14,7 +14,7 @@ software_application: true
     <div class="lp-hero__text">
       <div class="kicker lp-hero__kicker">Open-source bitemporal database <span class="lp-hero__kicker-sep">·</span> JSON&nbsp;&amp;&nbsp;XML</div>
       <h1 id="hero-title" data-pos-slot="h1">Every change kept. <span class="grad">Every version queryable.</span></h1>
-      <p class="lp-hero__lede">An embeddable database that keeps every revision of your JSON and XML documents. Read any past state &mdash; as it was recorded, or as it was true &mdash; and see exactly which fields changed. Every change is an immutable revision you can diff and undo, including edits made by AI agents.</p>
+      <p class="lp-hero__lede">Precise change history for JSON and XML: every value keeps its identity across revisions, so you see exactly what changed, and when. An embeddable database: read any past state &mdash; as it was recorded, or as it was true &mdash; and undo changes, including edits made by AI agents.</p>
       <div class="lp-hero__actions">
         <a class="lp-btn lp-btn--primary" href="#start">Time travel in 60 seconds</a>
         <a class="lp-btn lp-btn--ghost" href="https://demo.sirix.io">Try the live demo</a>
@@ -206,8 +206,9 @@ software_application: true
         <h3>Every field has an identity. Every diff is exact.</h3>
         <p class="cap__one">Each JSON object, array, field and value keeps a stable key across revisions, so Sirix can tell you exactly which nodes changed.</p>
         <p class="cap__body">Diffs compare trees, not text: the result is a list of node-level inserts, updates and deletes. With hashes enabled, unchanged subtrees are skipped. The same identity lets you follow one field through its whole history with <code>jn:all-times</code>, <code>jn:previous</code> and <code>jn:next</code>.</p>
+        <p class="cap__body">This is exact for changes made through Sirix; if you import a whole new version of a document with <code>jn:import</code> or <code>xn:import</code>, Sirix matches its parts to the stored ones and can get a match wrong.</p>
         <div class="code"><div class="code__head"><span>REST</span><span>diff two revisions</span></div><pre><span class="k">curl</span> <span class="s">"localhost:9443/shop/products/diff?first-revision=1&amp;second-revision=4"</span></pre></div>
-        <p class="src">Source: <a href="https://github.com/sirixdb/sirix#diff-between-revisions">README · Diff</a>, <a href="https://github.com/sirixdb/sirix/blob/main/bundles/sirix-rest-api/src/main/resources/openapi.yaml">OpenAPI · Diff schema</a>, <a href="https://github.com/sirixdb/sirix/blob/main/docs/WHY-SIRIX.md">WHY-SIRIX §2</a></p>
+        <p class="src">Source: <a href="https://github.com/sirixdb/sirix#diff-between-revisions">README · Diff</a>, <a href="https://github.com/sirixdb/sirix#using-the-cli-native-binaries">README · Import</a>, <a href="https://github.com/sirixdb/sirix/blob/main/bundles/sirix-rest-api/src/main/resources/openapi.yaml">OpenAPI · Diff schema</a>, <a href="https://github.com/sirixdb/sirix/blob/main/docs/WHY-SIRIX.md">WHY-SIRIX §2</a></p>
       </div>
       <figure class="cap__fig" style="margin:0">
         <svg class="df-fig" id="df" viewBox="0 0 640 312" role="img" aria-labelledby="df-t df-d">
