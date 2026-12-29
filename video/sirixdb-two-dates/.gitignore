@@ -1,0 +1,9 @@
+# generated or local-only
+out/
+video/assets/vo-*.wav
+video/.hyperframes/
+video/.thumbnails/
+video/.waveform-cache/
+node_modules/
+__pycache__/
+*.tmp.*

@@ -539,4 +539,7 @@
 .lp .explainer__video::cue { font-family: var(--font-sans); background: rgba(8,9,11,.72); color: #ecebe8; }
 .lp .explainer__cap { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
 .lp .video-sec .sub code { white-space: nowrap; }
+/* two films in a row share one band */
+.lp section.video-sec:has(+ .video-sec) { border-bottom: 0; padding-bottom: 0; }
+.lp section.video-sec + .video-sec { border-top: 0; }
 @media (max-width: 640px) { .lp .explainer__video { border-radius: 10px; } }
