@@ -48,7 +48,8 @@ cp video/sirixdb-two-dates/out/sirixdb-two-dates{.mp4,.en.vtt,-poster.webp} asse
 
 ## What costs money
 
-Voice: Holden, Eleven v4, stability 0.35, similarity 0.75, tempo 0.9; see [the first film’s voice script](../sirixdb-explainer/gen_voice.sh) for how to make a new take. Only a new take costs credits; rendering costs none.
+Only generating a new voice take costs credits; rendering uses the committed takes and costs
+none. The voice and processing settings are in [`build/script.json`](build/script.json).
 
 ## Layout
 
