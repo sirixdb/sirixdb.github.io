@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SirixDB: what was true that day?</title>
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0e0f11; }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: 'Inter', sans-serif; }
+      /* ground, grid and light: copied from video/sirixdb-explainer/video/index.html */
+      #bg { position: absolute; inset: 0; background: #0e0f11; z-index: 0; overflow: hidden; }
+      #bg-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 64px 64px; }
+      #bg-glow-o { position: absolute; left: -300px; top: -380px; width: 1300px; height: 1100px; background: radial-gradient(closest-side, rgba(244,123,32,.16), transparent 72%); }
+      #bg-glow-b { position: absolute; left: 900px; top: -120px; width: 1400px; height: 1200px; background: radial-gradient(closest-side, rgba(66,182,240,.15), transparent 72%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="53.2" data-width="1920" data-height="1080">
+      <div id="bg"><div id="bg-grid"></div><div id="bg-glow-o"></div><div id="bg-glow-b"></div></div>
+      <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0" data-duration="4.7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 2"></div>
+      <div id="page" data-composition-id="page" data-composition-src="compositions/page.html" data-start="4.0" data-duration="17.0" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 3"></div>
+      <div id="map" data-composition-id="map" data-composition-src="compositions/map.html" data-start="20.3" data-duration="24.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 4"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="44.6" data-duration="8.6" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 5"></div>
+      <div id="cap" data-composition-id="cap" data-composition-src="compositions/cap.html" data-start="0" data-duration="53.2" data-track-index="3" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index: 9"></div>
+      <audio id="vo-1" src="assets/vo-1.wav" data-start="0.4" data-duration="3.404" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-2" src="assets/vo-2.wav" data-start="4.6" data-duration="4.101" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-3" src="assets/vo-3.wav" data-start="9.0" data-duration="6.421" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-4" src="assets/vo-4.wav" data-start="15.7" data-duration="4.188" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-5" src="assets/vo-5.wav" data-start="20.95" data-duration="4.362" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-6" src="assets/vo-6.wav" data-start="25.7" data-duration="2.765" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-7" src="assets/vo-7.wav" data-start="28.8" data-duration="7.032" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-8" src="assets/vo-8.wav" data-start="36.1" data-duration="6.055" data-track-index="5" data-volume="1"></audio>
+      <audio id="vo-9" src="assets/vo-9.wav" data-start="45.05" data-duration="6.510" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bg-glow-o", { x: 0, y: 0 }, { x: 220, y: 90, duration: 53.2, ease: "none" }, 0);
+      tl.fromTo("#bg-glow-b", { x: 0, y: 0 }, { x: -260, y: 60, duration: 53.2, ease: "none" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

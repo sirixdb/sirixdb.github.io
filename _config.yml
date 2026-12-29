@@ -29,4 +29,4 @@ exclude:
   - scripts
   - tests
   - __pycache__
-  - video   # editable source of the explainer video (see video/sirixdb-explainer/README.md)
+  - video   # editable sources of the two films (see the README in each folder)

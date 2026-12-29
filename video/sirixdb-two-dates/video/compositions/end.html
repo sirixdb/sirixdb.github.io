@@ -1,0 +1,40 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #ecebe8; letter-spacing: -.03em; }
+#root div, #root span { white-space: nowrap; }
+.ab { position: absolute; line-height: 1; }
+.en-t { font-size: 150px; font-weight: 800; }
+.en-m { position: absolute; left: 0; top: 0; width: 322px; height: 168px; background: rgba(244,123,32,.15); border: 2px solid rgba(244,123,32,.6); border-radius: 8px; }
+.mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 0; }
+</style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div class="en-m" id="en-hl"></div>
+    <svg class="ab" id="en-logo" style="left:176px;top:130px" width="210" height="210" viewBox="0 0 100 100" fill="none" role="img" aria-label="SirixDB logo">
+      <defs><linearGradient id="en-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="hsl(25,95%,55%)"/><stop offset="100%" stop-color="hsl(200,85%,60%)"/></linearGradient></defs>
+      <ellipse id="en-e4" cx="50" cy="25" rx="35" ry="12" fill="url(#en-g)" opacity="0.3"/>
+      <ellipse id="en-e3" cx="50" cy="40" rx="35" ry="12" fill="url(#en-g)" opacity="0.5"/>
+      <ellipse id="en-e2" cx="50" cy="55" rx="35" ry="12" fill="url(#en-g)" opacity="0.7"/>
+      <ellipse id="en-e1" cx="50" cy="70" rx="35" ry="12" fill="url(#en-g)"/>
+    </svg>
+    <div class="ab" id="en-word" style="left:396px;top:166px;font-size:150px;font-weight:800">SirixDB</div>
+    <div class="ab en-t" id="en-l1" style="left:200px;top:418px">What was <span id="en-true" style="color:#F47B20">true</span>,</div>
+    <div class="ab en-t" id="en-l2" style="left:200px;top:602px">and what you <span id="en-knew" style="color:#42B6F0">knew</span>.</div>
+    <div class="ab mono" id="en-open" style="left:206px;top:820px;font-size:46px;font-weight:700">Open source &middot; sirix.io</div>
+    <div class="ab" id="en-note" style="left:206px;top:940px;font-size:38px;font-weight:500;color:#a8afba">The library and its rule are invented.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // seconds from this scene's start (44.6 s in the film)
+    const M = { name: 0.45, was: 2.55, knew: 3.95, open: 5.65 };
+    // the orange area of the map becomes the mark behind "true"
+    tl.fromTo("#en-hl", { x: 1310, y: 119, scaleX: 491 / 322, scaleY: 191 / 168, transformOrigin: "0 0" }, { x: 953, y: 410, scaleX: 1, scaleY: 1, duration: 0.9, ease: "power3.inOut" }, 1.75);
+    ["#en-e1", "#en-e2", "#en-e3", "#en-e4"].forEach((e, i) => tl.fromTo(e, { y: 16, opacity: 0 }, { y: 0, opacity: [1, 0.7, 0.5, 0.3][i], duration: 0.45, ease: "power3.out" }, M.name - 0.1 + i * 0.09));
+    tl.fromTo("#en-word", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, M.name);
+    tl.fromTo("#en-l1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, M.was);
+    tl.fromTo("#en-l2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, M.knew);
+    tl.to("#en-hl", { opacity: 0, duration: 0.4, ease: "none" }, M.was + 0.25);
+    tl.fromTo("#en-open", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, M.open);
+    tl.fromTo("#en-note", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, M.open - 0.6);
+    window.__timelines["end"] = tl;
+  </script>
+</template>

@@ -1,0 +1,120 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #ecebe8; letter-spacing: -.03em; }
+#root div, #root span { white-space: nowrap; }
+.ab { position: absolute; line-height: 1; }
+.soft { color: #a8afba; font-weight: 600; }
+.mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.x { font-weight: 800; }
+#mp-in { position: absolute; inset: 0; }
+#mp-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#mp-date, #mp-date2 { left: 160px; top: 82px; font-size: 120px; transform-origin: 0 0; }
+.mp-q { font-size: 40px; }
+.o { color: #F7924A; } .b { color: #6CC6F3; }
+.mp-a { font-size: 80px; }
+.mp-t { font-size: 38px; }
+.mp-k { font-size: 36px; left: 100px; }
+.mp-ax { font-size: 44px; font-weight: 700; }
+.mp-v { font-size: 72px; }
+.mp-card { position: absolute; left: 100px; width: 540px; height: 178px; }
+.mp-roll { position: absolute; left: 100px; width: 560px; height: 84px; overflow: hidden; font-size: 72px; }
+.mp-roll div { position: absolute; left: 0; top: 4px; line-height: 1; }
+</style>
+  <div id="root" data-composition-id="map" data-width="1920" data-height="1080">
+    <div id="mp-in">
+      <svg id="mp-svg" viewBox="0 0 1920 1080">
+        <g id="mp-blank" fill="none" stroke="#8b93a1" stroke-width="3" stroke-dasharray="12 10"><path d="M961 121 H1303 M961 120 V740 M960 739 H1799 V317"/><rect x="101" y="346" width="538" height="176"/></g>
+        <rect id="mp-low" x="980" y="330" width="780" height="470" rx="8" fill="rgba(66,182,240,.13)" stroke="rgba(66,182,240,.55)" stroke-width="2"/>
+        <path id="mp-ell" d="M968 120 H1295 A8 8 0 0 1 1303 128 V309 A8 8 0 0 0 1311 317 H1792 A8 8 0 0 1 1800 325 V740 H960 V128 A8 8 0 0 1 968 120 Z" fill="rgba(66,182,240,.13)" stroke="rgba(66,182,240,.55)" stroke-width="2"/>
+        <rect id="mp-new" x="160" y="330" width="780" height="470" rx="8" fill="rgba(244,123,32,.15)" stroke="rgba(244,123,32,.6)" stroke-width="2"/>
+        <g stroke="#a8afba" stroke-width="4"><line id="mp-xax" x1="960" y1="740" x2="1800" y2="740"/><line id="mp-yax" x1="960" y1="742" x2="960" y2="120"/></g>
+        <g stroke="#ecebe8" stroke-width="4" stroke-dasharray="10 8"><line id="mp-gv" x1="1628" y1="740" x2="1628" y2="740"/><line id="mp-gh" x1="960" y1="571" x2="960" y2="571"/></g>
+        <circle id="mp-ring" cx="1628" cy="571" r="34" fill="none" stroke="#ecebe8" stroke-width="3" opacity=".5"/><circle id="mp-dot" cx="1628" cy="571" r="17" fill="#ecebe8"/>
+      </svg>
+      <div class="ab x" id="mp-date">20 November</div><div class="ab x" id="mp-date2">20 November</div>
+      <div class="ab soft" id="mp-sub" style="left:166px;top:222px;font-size:52px">The day you paid the fine</div>
+      <div class="ab mono o mp-q" id="mp-q1" style="left:206px;top:386px">What was true</div>
+      <div class="ab x o mp-a" id="mp-a1" style="left:204px;top:672px">twenty-one days</div>
+      <div class="ab mono b mp-q" id="mp-q2" style="left:1026px;top:386px">What you could know</div>
+      <div class="ab x b mp-a" id="mp-a2" style="left:1024px;top:672px">fourteen days</div>
+
+      <div class="ab mp-ax" id="mp-xl" style="right:120px;top:826px">The day it is about &rarr;</div>
+      <div class="ab mp-ax" id="mp-yl" style="left:948px;top:56px">&uarr; The day you looked</div>
+      <div class="ab soft mp-t" id="mp-t1" style="left:1203px;width:200px;text-align:center;top:764px">1 November</div>
+      <div class="ab soft mp-t" id="mp-t2" style="right:980px;top:298px">8 December</div>
+      <div class="ab x mp-t" id="mp-t3" style="right:980px;top:200px">15 December</div>
+      <div class="ab x o" id="mp-m21" style="left:1334px;top:236px;font-size:64px">21 days</div>
+      <div class="ab x b" id="mp-m14" style="left:1004px;top:400px;font-size:64px">14 days</div>
+
+      <div class="ab x" id="mp-h1" style="left:100px;top:56px;font-size:60px">Many systems</div>
+      <div class="ab x" id="mp-h2" style="left:100px;top:56px;font-size:60px">SirixDB</div>
+      <div class="mp-card" id="mp-c1" style="top:140px;background:rgba(244,123,32,.15);border:2px solid rgba(244,123,32,.6);border-radius:8px"><div class="ab mp-t" style="left:28px;top:28px;font-weight:600">Page from 8 December</div><div class="ab mp-v x o" style="left:28px;top:82px">21 days</div></div>
+      <div class="mp-card" id="mp-c2" style="top:345px;background:rgba(66,182,240,.13);border:2px solid rgba(66,182,240,.55);border-radius:8px"><div class="ab mp-t" style="left:28px;top:28px;font-weight:600">Page before that</div><div class="ab mp-v x b" style="left:28px;top:82px">14 days</div></div>
+
+      <div id="mp-pick">
+        <div class="ab soft mono mp-k" id="mp-l1" style="top:80px">The day it is about</div>
+        <div class="ab x mp-v" id="mp-v1" style="left:100px;top:130px">20 November</div>
+        <div class="ab soft mono mp-k" id="mp-l2" style="top:266px">The day you looked</div>
+        <div class="mp-roll x" id="mp-v2" style="top:312px"><div id="mp-r1">20 November</div><div id="mp-r2">15 December</div></div>
+        <div class="ab mono b mp-k" id="mp-l3" style="top:474px">What you knew</div>
+        <div class="ab x" id="mp-old" style="left:100px;top:526px;font-size:78px"><span id="mp-oldt" class="b">fourteen days</span><div style="position:absolute;left:-6px;top:40px;width:544px;height:9px;background:#ecebe8" id="mp-strike"></div></div>
+        <div class="ab mono o mp-k" id="mp-l4" style="top:666px">What was true</div>
+        <div class="ab x o" id="mp-tw" style="left:112px;top:728px;font-size:70px"><div id="mp-hl" style="position:absolute;left:-12px;top:-10px;width:612px;height:92px;background:rgba(244,123,32,.15);border:2px solid rgba(244,123,32,.6);border-radius:8px"></div><span id="mp-twt" style="position:relative">twenty-one days</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // seconds from this scene's start (20.3 s in the film)
+    const M = { q1: 0.6, a1: 1.9, q2: 3.0, a2: 4.3, dates: 6.7, cards: 8.3, lost: 10.1, keep: 12.3, pick: 15.4, day: 16.0, look: 18.3, move: 20.55, end: 24.3 };
+    const on = (s, t, d = 0.3) => tl.to(s, { opacity: 1, duration: d, ease: "none" }, t);
+    const off = (s, t, d = 0.25) => tl.to(s, { opacity: 0, duration: d, ease: "none" }, t);
+    gsap.set(["#mp-date2", "#mp-blank", "#mp-ell", "#mp-ring", "#mp-q1", "#mp-a1", "#mp-q2", "#mp-a2", "#mp-xl", "#mp-yl", "#mp-t1", "#mp-t2", "#mp-t3", "#mp-m21", "#mp-m14", "#mp-h1", "#mp-h2", "#mp-c1", "#mp-c2", "#mp-l1", "#mp-v1", "#mp-l2", "#mp-v2", "#mp-l3", "#mp-old", "#mp-l4", "#mp-twt", "#mp-dot", "#mp-gv", "#mp-gh", "#mp-xax", "#mp-yax"], { opacity: 0 });
+    gsap.set(["#mp-strike", "#mp-hl"], { scaleX: 0, transformOrigin: "0% 50%" });
+    gsap.set("#mp-r2", { y: 96 });
+    tl.fromTo("#mp-in", { x: -1920 }, { x: 0, duration: 0.7, ease: "power3.inOut" }, 0);
+    // two questions, one block each
+    tl.fromTo("#mp-new", { attr: { width: 0 } }, { attr: { width: 780 }, duration: 0.6, ease: "power3.out" }, M.q1); on("#mp-q1", M.q1 + 0.25); on("#mp-a1", M.a1);
+    tl.fromTo("#mp-low", { attr: { width: 0 } }, { attr: { width: 780 }, duration: 0.6, ease: "power3.out" }, M.q2); on("#mp-q2", M.q2 + 0.25); on("#mp-a2", M.a2);
+    // two dates: the blocks become the map, the one date goes to both axes
+    off(["#mp-q1", "#mp-a1", "#mp-q2", "#mp-a2", "#mp-sub"], M.dates - 0.25);
+    const D = M.dates;
+    tl.to("#mp-new", { attr: { x: 1311, y: 120, width: 489, height: 189 }, duration: 0.9, ease: "power3.inOut" }, D);
+    tl.to("#mp-low", { attr: { x: 960, y: 317, width: 840, height: 423 }, duration: 0.9, ease: "power3.inOut" }, D);
+    // one date leaves for the first axis; once it is clear of the word, the other follows to the second
+    tl.fromTo("#mp-date2", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.in" }, D - 0.1);
+    tl.to("#mp-date2", { x: 1341, y: 682, scale: 0.3167, duration: 0.85, ease: "power3.out" }, D - 0.1);
+    tl.to("#mp-date", { x: 524, y: 471, scale: 0.3167, duration: 0.75, ease: "power3.inOut" }, D + 0.15);
+    tl.set(["#mp-xax", "#mp-yax"], { opacity: 1 }, D + 0.5);
+    tl.fromTo("#mp-xax", { attr: { x2: 960 } }, { attr: { x2: 1800 }, duration: 0.5, ease: "power2.out" }, D + 0.5);
+    tl.fromTo("#mp-yax", { attr: { y2: 742 } }, { attr: { y2: 120 }, duration: 0.5, ease: "power2.out" }, D + 0.5);
+    on(["#mp-xl", "#mp-yl"], D + 0.7); on("#mp-ell", D + 0.8, 0.25); off("#mp-low", D + 0.8, 0.25); on(["#mp-m21", "#mp-m14", "#mp-t1", "#mp-t2"], D + 1.1);
+    // keep only the latest answer, or every version
+    on(["#mp-h1", "#mp-c1", "#mp-c2"], M.cards);
+    off(["#mp-ell", "#mp-m14", "#mp-c2"], M.lost, 0.6); on("#mp-blank", M.lost, 0.6);
+    off("#mp-h1", M.keep - 0.3, 0.2); on("#mp-h2", M.keep - 0.05, 0.25);
+    on(["#mp-c2", "#mp-ell", "#mp-m14"], M.keep + 0.9, 0.6); off("#mp-blank", M.keep + 1.2, 0.4);
+    // pick the day, pick when you looked
+    off(["#mp-h2", "#mp-c1", "#mp-c2"], M.pick); on(["#mp-l1", "#mp-l2"], M.pick + 0.3);
+    tl.set("#mp-gv", { opacity: 1 }, M.day);
+    tl.to("#mp-gv", { attr: { y2: 120 }, duration: 0.8, ease: "power2.inOut" }, M.day); on("#mp-v1", M.day + 0.2);
+    tl.set("#mp-gh", { opacity: 1 }, M.look);
+    tl.to("#mp-gh", { attr: { x2: 1628 }, duration: 0.8, ease: "power2.inOut" }, M.look); on("#mp-v2", M.look + 0.2);
+    tl.fromTo("#mp-dot", { opacity: 0, attr: { r: 6 } }, { opacity: 1, attr: { r: 17 }, duration: 0.25, ease: "power2.out" }, M.look + 0.75);
+    tl.to("#mp-ring", { opacity: 0.5, duration: 0.25, ease: "none" }, M.look + 0.85);
+    on(["#mp-l3", "#mp-old"], M.look + 1.0);
+    // see what changed: the point climbs over 8 December
+    tl.to(["#mp-dot", "#mp-ring"], { attr: { cy: 219 }, duration: 1.3, ease: "power2.inOut" }, M.move);
+    off("#mp-gh", M.move - 0.1, 0.15); tl.set("#mp-gh", { attr: { x2: 960, y1: 219, y2: 219 } }, M.move + 0.3);
+    tl.set("#mp-gh", { opacity: 1 }, M.move + 1.25); tl.to("#mp-gh", { attr: { x2: 1628 }, duration: 0.4, ease: "power2.out" }, M.move + 1.25);
+    tl.to("#mp-r1", { y: -96, duration: 0.45, ease: "power3.inOut" }, M.move + 0.1);
+    tl.to("#mp-r2", { y: 0, duration: 0.45, ease: "power3.inOut" }, M.move + 0.1);
+    tl.to("#mp-strike", { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, M.move + 0.85);
+    tl.to("#mp-oldt", { opacity: 0.6, duration: 0.3, ease: "none" }, M.move + 1.1);
+    tl.to("#mp-hl", { scaleX: 1, duration: 0.5, ease: "power3.out" }, M.move + 1.15); on(["#mp-twt", "#mp-l4"], M.move + 1.2, 0.25);
+    on("#mp-t3", M.move + 1.15, 0.2);
+    // everything but the orange area leaves; scene 9 takes the area over
+    off(["#mp-pick", "#mp-ell", "#mp-ring", "#mp-m14", "#mp-m21", "#mp-xl", "#mp-yl", "#mp-t1", "#mp-t2", "#mp-t3", "#mp-date", "#mp-date2", "#mp-gv", "#mp-gh", "#mp-dot", "#mp-xax", "#mp-yax"], M.end - 0.35, 0.3);
+    window.__timelines["map"] = tl;
+  </script>
+</template>

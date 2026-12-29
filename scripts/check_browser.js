@@ -89,25 +89,29 @@ const hero = await page.eval(() => {
 });
 assert(hero.fits && hero.kickerFits && hero.balanced, 'Hero fits the viewport, desktop kicker stays on one line, and final pillar fills its row');
 assert(hero.target, 'Fast analytics pillar links to its benchmark evidence');
-const explainer = await page.eval(() => {
-  const video = document.querySelector('#watch video');
+const films = await page.eval(() => ['watch', 'story'].map(section => {
+  const video = document.querySelector(`#${section} video`);
   if (!video) return null;
   const track = video.querySelector('track');
   const box = video.getBoundingClientRect();
   return {controls: video.controls, preload: video.getAttribute('preload'), autoplay: video.autoplay, inline: video.playsInline,
     poster: !!video.poster, source: video.querySelector('source')?.getAttribute('type'),
     track: track && {kind: track.kind, lang: track.srclang, isDefault: track.default},
+    described: !!document.getElementById(video.getAttribute('aria-describedby')),
     fits: box.left >= 0 && box.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth,
     ratio: Math.round(box.width / box.height * 100) / 100, focusable: video.tabIndex >= 0,
-    fetchedMedia: performance.getEntriesByType('resource').some(entry => /\.mp4($|\?)/.test(entry.name))};
-});
-assert(explainer, 'Landing page has the explainer video');
-assert(explainer.controls && explainer.preload === 'none' && !explainer.autoplay && explainer.inline, 'Explainer video has controls, no autoplay, preload none and plays inline');
-assert(explainer.poster && explainer.source === 'video/mp4', 'Explainer video has a poster and an MP4 source');
-assert(explainer.track && explainer.track.kind === 'captions' && explainer.track.lang === 'en' && !explainer.track.isDefault, 'Explainer captions track is English and off by default');
-assert(explainer.fits && explainer.ratio === 1.78, 'Explainer video keeps 16:9 inside the viewport without horizontal scrolling');
-assert(explainer.focusable, 'Explainer video is reachable by keyboard');
-assert(!explainer.fetchedMedia, 'Explainer video does not download before play');
+    fetchedMedia: performance.getEntriesByType('resource').some(entry => /\.(mp4|vtt)($|\?)/.test(entry.name))};
+}));
+for (const [index, name] of ['Explainer video', 'Story video'].entries()) {
+  const film = films[index];
+  assert(film, `${name} is on the landing page`);
+  assert(film.controls && film.preload === 'none' && !film.autoplay && film.inline, `${name} has controls, no autoplay, preload none and plays inline`);
+  assert(film.poster && film.source === 'video/mp4', `${name} has a poster and an MP4 source`);
+  assert(film.track && film.track.kind === 'captions' && film.track.lang === 'en' && !film.track.isDefault, `${name} captions track is English and off by default`);
+  assert(film.described && film.focusable, `${name} is described and reachable by keyboard`);
+  assert(film.fits && film.ratio === 1.78, `${name} keeps 16:9 inside the viewport without horizontal scrolling`);
+  assert(!film.fetchedMedia, `${name} and its captions do not download before play`);
+}
 // Follow the public contribution entry point through the real responsive menu.
 if (mobile) await page.click('#menu-toggle');
 await page.click('#site-nav a[href="/docs/get-involved.html"]');
@@ -126,4 +130,4 @@ if (mobile) {
   }), 'Get involved remains visible inside the expanded phone menu');
   await page.click('#menu-toggle');
 }
-console.log(JSON.stringify({viewport: mobile ? 'phone' : 'desktop', navigation: 'pass', skipLink: 'pass', diagram: 'pass', blockedContact: 'pass', shortHeaders: 'pass', emptyBlog: 'pass', emptyFeed: 'pass', explainerVideo: 'pass', getInvolved: 'pass'}));
+console.log(JSON.stringify({viewport: mobile ? 'phone' : 'desktop', navigation: 'pass', skipLink: 'pass', diagram: 'pass', blockedContact: 'pass', shortHeaders: 'pass', emptyBlog: 'pass', emptyFeed: 'pass', films: 'pass', getInvolved: 'pass'}));

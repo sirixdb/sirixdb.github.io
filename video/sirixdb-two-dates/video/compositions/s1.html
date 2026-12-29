@@ -1,0 +1,79 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #ecebe8; letter-spacing: -.03em; }
+#root div, #root span { white-space: nowrap; }
+.ab { position: absolute; line-height: 1; }
+.soft { color: #a8afba; font-weight: 600; }
+.mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.x { font-weight: 800; }
+#s1-in { position: absolute; inset: 0; }
+.s1-h { font-size: 30px; width: 136px; text-align: center; }
+.s1-cell { position: absolute; width: 136px; height: 96px; background: #17181b; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); text-align: center; }
+.s1-out { box-shadow: inset 0 0 0 4px #ecebe8; }
+.s1-fill { position: absolute; inset: 0; border-radius: 8px; background: rgba(236,235,232,.26); }
+.s1-cell b { position: absolute; left: 0; right: 0; top: 10px; font-size: 44px; line-height: 1; font-weight: 700; }
+.s1-tag { position: absolute; left: 0; right: 0; top: 56px; font-size: 32px; line-height: 1; font-weight: 600; }
+.s1-n { right: 0; top: 0; }
+</style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div id="s1-in">
+      <svg class="ab" id="s1-book" style="left:140px;top:86px" width="480" height="520" viewBox="0 0 480 520" role="img" aria-label="A library book">
+        <path d="M66 26 H420 V486 H66 Z" fill="#a8afba" stroke="#8b93a1" stroke-width="3"/>
+        <path d="M74 472 H420 M74 479 H420 M412 34 V486 M405 34 V486" stroke="#17181b" stroke-width="2"/>
+        <path d="M50 10 H396 V466 H50 Z" fill="#1e1f23" stroke="#8b93a1" stroke-width="2"/>
+        <path d="M50 10 H92 V466 H50 Z" fill="#17181b" stroke="#8b93a1" stroke-width="2"/>
+        <path d="M50 466 L66 486 V26 L50 10 Z" fill="#0e0f11" stroke="#8b93a1" stroke-width="2"/>
+        <rect x="134" y="86" width="220" height="150" fill="#ecebe8"/>
+        <text x="244" y="150" text-anchor="middle" font-size="44" font-weight="800" fill="#0e0f11">City</text>
+        <text x="244" y="202" text-anchor="middle" font-size="44" font-weight="800" fill="#0e0f11">Library</text>
+      </svg>
+      <div class="ab x" id="s1-count" style="left:140px;top:690px;width:180px;height:140px;font-size:140px"><span class="ab s1-n" id="s1-n0">0</span><span class="ab s1-n" id="s1-n1">1</span><span class="ab s1-n" id="s1-n2">2</span><span class="ab s1-n" id="s1-n3">3</span><span class="ab s1-n" id="s1-n4">4</span><span class="ab s1-n" id="s1-n5">5</span><span class="ab s1-n" id="s1-n6">6</span><span class="ab s1-n" id="s1-n7">7</span><span class="ab s1-n" id="s1-n8">8</span><span class="ab s1-n" id="s1-n9">9</span><span class="ab s1-n" id="s1-n10">10</span><span class="ab s1-n" id="s1-n11">11</span><span class="ab s1-n" id="s1-n12">12</span><span class="ab s1-n" id="s1-n13">13</span><span class="ab s1-n" id="s1-n14">14</span><span class="ab s1-n" id="s1-n15">15</span><span class="ab s1-n" id="s1-n16">16</span><span class="ab s1-n" id="s1-n17">17</span><span class="ab s1-n" id="s1-n18">18</span></div>
+      <div class="ab x" id="s1-unit" style="left:345px;top:690px;font-size:140px">days</div>
+      <div class="ab x" style="left:760px;top:78px;font-size:56px">November 2026</div>
+      <div class="ab soft mono s1-h" style="left:760px;top:158px">Mon</div><div class="ab soft mono s1-h" style="left:906px;top:158px">Tue</div><div class="ab soft mono s1-h" style="left:1052px;top:158px">Wed</div><div class="ab soft mono s1-h" style="left:1198px;top:158px">Thu</div><div class="ab soft mono s1-h" style="left:1344px;top:158px">Fri</div><div class="ab soft mono s1-h" style="left:1490px;top:158px">Sat</div><div class="ab soft mono s1-h" style="left:1636px;top:158px">Sun</div>
+      <div class="s1-cell" id="s1-d1" style="left:1636px;top:212px"><b>1</b></div>
+      <div class="s1-cell s1-out" id="s1-d2" style="left:760px;top:318px"><b>2</b><span class="s1-tag">out</span></div>
+      <div class="s1-cell" id="s1-d3" style="left:906px;top:318px"><div class="s1-fill" id="s1-f3"></div><b>3</b></div>
+      <div class="s1-cell" id="s1-d4" style="left:1052px;top:318px"><div class="s1-fill" id="s1-f4"></div><b>4</b></div>
+      <div class="s1-cell" id="s1-d5" style="left:1198px;top:318px"><div class="s1-fill" id="s1-f5"></div><b>5</b></div>
+      <div class="s1-cell" id="s1-d6" style="left:1344px;top:318px"><div class="s1-fill" id="s1-f6"></div><b>6</b></div>
+      <div class="s1-cell" id="s1-d7" style="left:1490px;top:318px"><div class="s1-fill" id="s1-f7"></div><b>7</b></div>
+      <div class="s1-cell" id="s1-d8" style="left:1636px;top:318px"><div class="s1-fill" id="s1-f8"></div><b>8</b></div>
+      <div class="s1-cell" id="s1-d9" style="left:760px;top:424px"><div class="s1-fill" id="s1-f9"></div><b>9</b></div>
+      <div class="s1-cell" id="s1-d10" style="left:906px;top:424px"><div class="s1-fill" id="s1-f10"></div><b>10</b></div>
+      <div class="s1-cell" id="s1-d11" style="left:1052px;top:424px"><div class="s1-fill" id="s1-f11"></div><b>11</b></div>
+      <div class="s1-cell" id="s1-d12" style="left:1198px;top:424px"><div class="s1-fill" id="s1-f12"></div><b>12</b></div>
+      <div class="s1-cell" id="s1-d13" style="left:1344px;top:424px"><div class="s1-fill" id="s1-f13"></div><b>13</b></div>
+      <div class="s1-cell" id="s1-d14" style="left:1490px;top:424px"><div class="s1-fill" id="s1-f14"></div><b>14</b></div>
+      <div class="s1-cell" id="s1-d15" style="left:1636px;top:424px"><div class="s1-fill" id="s1-f15"></div><b>15</b></div>
+      <div class="s1-cell" id="s1-d16" style="left:760px;top:530px"><div class="s1-fill" id="s1-f16"></div><b>16</b></div>
+      <div class="s1-cell" id="s1-d17" style="left:906px;top:530px"><div class="s1-fill" id="s1-f17"></div><b>17</b></div>
+      <div class="s1-cell" id="s1-d18" style="left:1052px;top:530px"><div class="s1-fill" id="s1-f18"></div><b>18</b></div>
+      <div class="s1-cell" id="s1-d19" style="left:1198px;top:530px"><div class="s1-fill" id="s1-f19"></div><b>19</b></div>
+      <div class="s1-cell" id="s1-d20" style="left:1344px;top:530px"><div class="s1-fill" id="s1-f20"></div><b>20</b><span class="s1-tag">back</span></div>
+      <div class="s1-cell" id="s1-d21" style="left:1490px;top:530px"><b>21</b></div>
+      <div class="s1-cell" id="s1-d22" style="left:1636px;top:530px"><b>22</b></div>
+      <div class="s1-cell" id="s1-d23" style="left:760px;top:636px"><b>23</b></div>
+      <div class="s1-cell" id="s1-d24" style="left:906px;top:636px"><b>24</b></div>
+      <div class="s1-cell" id="s1-d25" style="left:1052px;top:636px"><b>25</b></div>
+      <div class="s1-cell" id="s1-d26" style="left:1198px;top:636px"><b>26</b></div>
+      <div class="s1-cell" id="s1-d27" style="left:1344px;top:636px"><b>27</b></div>
+      <div class="s1-cell" id="s1-d28" style="left:1490px;top:636px"><b>28</b></div>
+      <div class="s1-cell" id="s1-d29" style="left:1636px;top:636px"><b>29</b></div>
+      <div class="s1-cell" id="s1-d30" style="left:760px;top:742px"><b>30</b></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // day 2 = borrowed (day 0); 3 to 20 November = days 1 to 18. "eighteen" is spoken at about 2.3 s.
+    const T0 = 0.7, STEP = 0.115;
+    gsap.set(".s1-n", { opacity: 0 }); gsap.set("#s1-n0", { opacity: 1 });
+    for (let i = 1; i <= 18; i++) {
+      const t = T0 + (i - 1) * STEP;
+      tl.fromTo("#s1-f" + (i + 2), { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.2, ease: "power2.out" }, t);
+      tl.set("#s1-n" + (i - 1), { opacity: 0 }, t + 0.08); tl.set("#s1-n" + i, { opacity: 1 }, t + 0.08);
+    }
+    tl.fromTo("#s1-in", { y: 0 }, { y: -1080, duration: 0.7, ease: "power3.inOut" }, 4.0);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

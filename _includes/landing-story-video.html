@@ -1,0 +1,22 @@
+<!-- ================= STORY (the two dates, told as a library fine) =================
+     Rendered from the HyperFrames project in video/sirixdb-two-dates/ (see its README to edit,
+     re-render and publish a new cut). Same player as landing-video.html: the MP4 is the
+     caption-free picture, captions come from the WebVTT track, and preload="none" means that
+     nothing but the poster loads until the visitor presses play. -->
+<section class="band band--alt video-sec" id="story" aria-labelledby="story-h">
+  <div class="lp-container">
+    <div class="sec-head reveal">
+      <h2 class="h2" id="story-h">What was true that day?</h2>
+      <p class="sub">A 53-second story about a library book, and why two dates matter.</p>
+    </div>
+    <figure class="explainer reveal">
+      <video class="explainer__video" controls preload="none" playsinline width="1920" height="1080"
+             poster="/assets/video/sirixdb-two-dates-poster.webp" aria-labelledby="story-h" aria-describedby="story-cap">
+        <source src="/assets/video/sirixdb-two-dates.mp4" type="video/mp4">
+        <track kind="captions" src="/assets/video/sirixdb-two-dates.en.vtt" srclang="en" label="English">
+        <p>Your browser cannot play this video. <a href="/assets/video/sirixdb-two-dates.mp4">Download the MP4</a>.</p>
+      </video>
+      <figcaption class="explainer__cap" id="story-cap">The library and its rule are invented. Captions are available from the player's CC control. <a href="/assets/video/sirixdb-two-dates.mp4" download>Download the MP4</a> or the <a href="/assets/video/sirixdb-two-dates.en.vtt">captions</a>.</figcaption>
+    </figure>
+  </div>
+</section>
