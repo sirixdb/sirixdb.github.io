@@ -1,7 +1,6 @@
 # generated or local-only
 out/
 video/assets/vo-*.wav
-audio/replaced/
 video/.hyperframes/
 video/.thumbnails/
 video/.waveform-cache/

@@ -1,5 +1,5 @@
 {
- "_doc": "Narration and captions. 'text' = the words of the line; 'tts' = what the voice reads when it differs ('Sirix-DB', so that the name is spoken as one word). 'take_pauses' sets the pauses of a line by position, in seconds before tempo (line 8: each step on the map needs time). 'captions' = [start, end, text] in film seconds; 'end_card_captions' are spoken over the end card, whose own large lines are the text, so they are only in the WebVTT track.",
+ "_doc": "Narration and captions. 'text' = the words of the line; 'tts' = what the voice reads when it differs ('Sirix-DB', so that the name is spoken as one word). 'take_pauses' sets the pauses of a line by position, in seconds before tempo (line 8: each step on the map needs time). 'captions' and 'end_card_captions' = [start, end, text] in film seconds for the website's WebVTT track; no captions are rendered in the picture.",
  "voice": {
   "model": "elevenlabs_v4",
   "voice_name": "Holden",

@@ -27,7 +27,6 @@ what you knew (fourteen). Ground, grid and light are those of the first film.
 ```bash
 cd video/sirixdb-two-dates
 ./render.sh               # out/: the film for the website, its captions track and the poster
-./render.sh --captions    # out/: the same film with the captions in the picture, for other places
 ```
 
 Rendering needs Node 22+, ffmpeg, python3 and Chrome, and costs no credits. The first run builds the
@@ -36,8 +35,8 @@ voice clips from the raw takes; to open `video/` in HyperFrames Studio before th
 
 - **Pictures and timing:** `video/index.html` places the scenes and voice clips;
   `video/compositions/` holds the scenes. The `M` object in each scene lists its moments in seconds.
-- **Captions:** `captions` in `build/script.json`, then `python3 tools/captions.py`. It overwrites
-  `video/compositions/cap.html`, so do not edit that file.
+- **Captions:** `captions` and `end_card_captions` in `build/script.json`, then
+  `python3 tools/captions.py` writes `out/sirixdb-two-dates.en.vtt` for the website player.
 - **Pace and loudness:** `timing` and `take_pauses` in `build/script.json`, then
   `python3 tools/voice.py all`.
 
@@ -49,16 +48,15 @@ cp video/sirixdb-two-dates/out/sirixdb-two-dates{.mp4,.en.vtt,-poster.webp} asse
 
 ## What costs money
 
-Only speaking a line again, through the Higgsfield CLI: about 0.23 to 0.46 credits a line, 3.22 for
-all nine. `./gen_voice.py 3` shows the price and asks first. It needs a logged-in `higgsfield`.
+Voice: Holden, Eleven v4, stability 0.35, similarity 0.75, tempo 0.9; see [the first film’s voice script](../sirixdb-explainer/gen_voice.sh) for how to make a new take. Only a new take costs credits; rendering costs none.
 
 ## Layout
 
 | Path | What |
 |---|---|
 | `video/` | the HyperFrames project (open this in Studio) |
-| `video/compositions/` | `s1` the calendar, `page` the library's page, `map` the questions and the map, `end` the end card, `cap` the captions |
+| `video/compositions/` | `s1` the calendar, `page` the library's page, `map` the questions and the map, `end` the end card |
 | `build/script.json` | the spoken lines, voice settings, pauses and captions |
 | `audio/takes/` | the raw voice takes, one per line |
 | `tools/` | `voice.py` (take to clip, with the audio helpers of the first film) and `captions.py` |
-| `gen_voice.py`, `render.sh` | speak lines again; render |
+| `render.sh` | render the film, captions track and poster |
