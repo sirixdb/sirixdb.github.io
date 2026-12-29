@@ -22,6 +22,7 @@ plugins:
   - jekyll-gzip
 
 exclude:
+  - netlify.toml
   - vendor
   - Gemfile.lock
   - Gemfile
