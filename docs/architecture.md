@@ -297,7 +297,7 @@ Each resource is organized as a trie of pages. The `RevisionRootPage` is the ent
 
 **RevisionRootPage** — Entry point for a single revision. Stores the author, timestamp, and optional commit message. Branches to the data trie, path summary, name dictionary, and index pages.
 
-**RecordPages** — Leaf pages storing up to 1024 nodes each. These are the pages that get versioned by the sliding snapshot algorithm.
+**RecordPages** — Leaf pages storing up to 1024 nodes each. These are the pages that get versioned by the sliding snapshot algorithm. [Row Storage](/docs/row-storage.html) explains a planned form of these pages that stores what similar nodes have in common only once.
 
 ## Sliding Snapshot Versioning
 
