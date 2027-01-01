@@ -19,7 +19,8 @@ This page explains a new way for SirixDB to store data on disk. It writes down
 only once what many similar items have in common. You will see why reading everything
 then takes less work, and why saving a change stays small.
 
-**Status:** planned for SirixDB 1.0. It is not part of a release yet.
+**Status:** development work planned for SirixDB 1.0. It is not on SirixDB's
+main branch or part of a release yet. This page describes that development work.
 
 ## An example: four contracts
 
@@ -124,7 +125,7 @@ nodes 3 to 6. In total there are 21 nodes.
 SirixDB keeps nodes on pages. A **page** is a block of up to 1,024 neighbouring
 nodes that is read and saved together.
 
-**Node form.** This is what SirixDB uses today. Each node has its own
+**Node form (NodeStore).** This is what SirixDB uses today. Each node has its own
 **record**, which is its entry on the page. The record holds a description of
 the node: what kind of node it is, its field name, and its links. A **link**
 leads to a related node, such as the next one. After the description comes the
@@ -133,11 +134,12 @@ value.
 Look at the customer fields. Their descriptions say the same thing four times.
 Only the names Meyer and Kurz differ.
 
-**Row form.** This is the new way. Think of a printed paper form. The printed
-text is the same on every copy, and only the handwriting differs.
+**Row form (RowStore).** This is the new way. Think of a printed paper form.
+The printed text is the same on every copy, and only the handwriting differs.
 
 - A **shape** is the printed part. It is the description that similar contracts
-  share: the fields, their order and the links between them. It is stored once.
+  share: the node kinds, field names, value types, their order and the links
+  between them. It is stored once.
 - A **row** is the handwritten part. It holds the values of one contract and
   says which shape it belongs to.
 
@@ -267,8 +269,8 @@ false needs a single bit, the smallest unit a computer stores.
 ## A walk through everything
 
 Sometimes SirixDB has to visit every node, for example to export a list. We call
-this a **walk**. It starts at the list and goes to node 2, node 3 and so on up to
-node 21. That makes 20 moves.
+this a **walk**, or descendant traversal. It starts at the list and goes to node 2,
+node 3 and so on up to node 21. That makes 20 moves.
 
 In both forms the walk visits the same nodes in the same order. The moves differ.
 
@@ -532,10 +534,11 @@ Suppose contract 102 becomes active. Its last field, node 11, changes from
 Saving a change is called a **commit**. Each commit creates a new **revision**,
 which is the state of the data at that moment. Older revisions stay readable.
 
-In both forms, a commit does not write the whole page again. It writes a
-**fragment**: a small piece of the page with the changed nodes. Here, the new
-value of node 11 is saved as a short row that holds only this one field. The
-older rows stay as they are.
+In both forms, a small update can be saved as a **fragment**: a piece of the page
+with the changed nodes. The [sliding snapshot algorithm](/docs/architecture.html#sliding-snapshot-versioning)
+also carries forward older records when needed to bound the work of reading a page.
+In the row form, the new value of node 11 can be saved as a short row that holds
+only this one field. The older rows stay as they are.
 
 When SirixDB reads the page, it puts the fragments together. For each node, the
 newest fragment that contains it counts.
@@ -543,13 +546,18 @@ Revision 2 shows `true` for contract 102. Revision 1 still shows `false`.
 
 We measured commits that each change one number in one node. The bytes are
 everything the file grows by, so they include more than the fragment. The first
-number is the node form, the second is the row form:
+number is the existing implementation, the second is the experimental build:
 
 | For each commit | Bytes stored | Instructions, in millions |
 |---|---|---|
 | Contracts | 4,245 → 3,485 | 53.6 → 29.4 |
 | Contracts with unique notes | 4,192 → 3,674 | 44.1 → 30.3 |
 | Social media posts | 6,672 → 6,430 | 42.9 → 43.9 |
+
+These compare the existing implementation with the experimental build, which
+can keep pages in the node form. Full pages of posts stayed in the node form
+in these commit measurements; the table does not mean every page became rows.
+See the [measurement details](https://github.com/sirixdb/sirix/blob/claude/row-form-writer-integration-610pm1/docs/ROW_FORM_BUILD.md#what-a-commit-costs).
 
 In the second data set, every contract has a note that no other one has. We have
 no such count for the web analytics events.
